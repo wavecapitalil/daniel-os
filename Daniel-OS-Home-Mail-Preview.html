@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Daniel OS | לוח בקרה אישי</title>
+<style>html{color-scheme:dark}body{margin:0;background:#0b0b0e;color:#f4f4f6}noscript{display:block;padding:1rem;font:1rem system-ui}</style>
+<body>
+<div id="preview" data-prototype-commit="6458bc12b09daa2bf843f59abbbcdced98eb6e75"></div>
+<template id="home-template"><style>:host{display:block;color-scheme:dark;--bg:#0d141d;--panel:#141417;--ink:#f1f6fa;--muted:#a6b7c9;--line:#33343b;--accent:#83ead2;font-family:system-ui,Arial,sans-serif}*{box-sizing:border-box}:host{background:#0b0b0e;color:var(--ink);min-height:100vh}main{max-width:1080px;margin:auto;padding:clamp(22px,6vw,74px)}header{border-bottom:1px solid var(--line);padding-bottom:25px}.eyebrow{color:var(--accent);font:600 .82rem system-ui;letter-spacing:.16em;text-align:right}h1{font-size:clamp(2.2rem,7vw,4.5rem);line-height:1.05;margin:.3em 0}.intro{font-size:1.11rem;color:var(--muted);margin:0}.toolbar{padding:24px 0 16px;display:grid;grid-template-columns:minmax(0,375px);gap:8px}input{width:100%;border:1px solid var(--line);border-radius:9px;padding:13px 15px;background:var(--panel);color:var(--ink);font:inherit}input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}input::placeholder{color:var(--muted)}input:disabled{opacity:.65}#status,footer,.empty,.record p{color:var(--muted)}#status{font-size:.9rem;margin:.2rem 0}.overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:20px}.panel header{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;gap:12px}.panel h2{margin:0;font-size:1.24rem}.count{color:var(--accent);font:600 1.05rem system-ui}.panel ul{margin:0;padding:0;list-style:none}.record{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.record:last-child{border-bottom:0}.record h3,.record p{margin:.1em 0}.record p{white-space:pre-wrap}.empty{margin-block-end:0}.badge{color:var(--accent);font-size:.83rem}footer{margin-top:25px;font-size:.83rem}code{overflow-wrap:anywhere}@media(max-width:610px){.overview{grid-template-columns:1fr}.panel{padding:16px}}
+
+.chat-link{color:#8fe8c3;text-underline-offset:3px}.chat-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+.calendar-shell{max-width:760px}.calendar-shell .panel{display:block}.calendar-shell .panel:has(#date:empty) h2{display:none}.calendar-shell form:not([hidden]){display:grid;gap:8px;max-width:420px}.calendar-shell button{padding:8px 12px;border:1px solid #697a85;border-radius:8px;background:#233743;color:#fff;font:inherit;cursor:pointer}.calendar-shell input{width:100%;border:1px solid #697a85;background:#15242e;color:#fff;border-radius:8px;padding:8px;font:inherit}.calendar-controls{display:flex;flex-wrap:wrap;gap:6px}.calendar-shell [hidden]{display:none!important}.calendar-shell ol{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}.calendar-shell li{min-width:0;overflow-wrap:anywhere;border-block-start:1px solid #536473;padding:10px 0}.calendar-shell li p{margin:4px 0}.calendar-shell .calendar-flags{font-size:.9rem;color:#acbdd0}.calendar-shell a{overflow-wrap:anywhere}
+
+.dos-nav{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 18px;padding:5px;border:1px solid #435369;border-radius:11px;background:#182531}.dos-nav a{padding:5px 9px;border-radius:7px;color:#c4d2df;text-decoration:none;font-size:.86rem}.dos-nav a[aria-current=page]{background:#304858;color:white;font-weight:700}.dos-nav a:hover{text-decoration:underline}.dos-nav a:focus-visible{outline:2px solid #8fe8c3;outline-offset:2px}
+
+.mail-widget{margin:0 0 18px;padding:12px clamp(10px,3vw,16px);border:1px solid #32353d;border-radius:13px;background:#0f1012;color:#f5f4f7}.mail-widget-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px 15px;margin:0}.mail-widget-head h2{display:flex;gap:6px;align-items:center;font-size:1.02rem;margin:0}.mail-widget-head h2 svg{color:#a7e8bb;flex-shrink:0}.mail-widget-head a,.mail-widget-demo{font-size:.8rem}.mail-widget-demo{color:#baad85;margin:3px 0 8px}.mail-counts,.mail-previews{list-style:none;padding:0;margin:0;display:grid;gap:5px}.mail-counts{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:8px}.mail-counts li{display:flex;gap:6px;align-items:center;justify-content:space-between;min-width:0;padding:5px 7px;border:1px solid #343640;border-radius:7px;background:#18191e;font-size:.78rem;color:#bec2cb}.mail-counts strong{color:#e3f4dc}.mail-previews li{display:flex;flex-wrap:wrap;gap:4px 7px;align-items:baseline;color:#edf1f4;font-size:.83rem;min-width:0;overflow-wrap:anywhere}.mail-previews small{color:#b3c2aa}#mail-widget-status{color:#cbc1a0;font-size:.77rem;margin:4px 0 0}#mail-widget-status:empty{display:none}@media(max-width:410px){.mail-counts li{justify-content:center;flex-wrap:wrap;gap:2px 5px}.mail-widget-head a{font-size:.76rem}}
+
+.mail-previews a{color:#edf1f4;text-underline-offset:3px}.mail-previews a:focus-visible{outline:2px solid #8fe8c3;outline-offset:2px}
+
+main{max-width:880px;padding:clamp(18px,4vw,40px)}main>header{padding-bottom:19px;margin-bottom:12px}.dos-nav{background:#121214;border-color:#313136}.dos-nav a[aria-current=page]{background:#282b31}.mail-widget-head{border-bottom:0;padding-bottom:0}h1:focus{outline:none}.topnav{margin-block-end:12px}</style><main>
+<nav class="dos-nav" aria-label="ניווט Daniel OS"><a href="#home" aria-current="page">לוח בקרה</a><a href="#mail">מרכז הדואר</a></nav>
+<header>
+<p class="eyebrow" lang="en" dir="ltr">DANIEL OS / 01</p>
+<h1 tabindex="-1">לוח בקרה אישי</h1>
+<p class="intro">פרויקטים, משימות, מחקר וסיכומי עבודה במקום אחד.</p>
+</header>
+<section class="mail-widget" aria-labelledby="mail-widget-title">
+<header class="mail-widget-head">
+<h2 id="mail-widget-title"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4.4 7.3 7.6 5.5 7.6-5.5"/></svg> מרכז הדואר</h2>
+<a class="chat-link" href="#mail">פתח את המרכז<span aria-hidden="true"> ←</span></a></header>
+<p class="mail-widget-demo">הדגמה בלבד · Gmail אינו מחובר</p>
+<ul class="mail-counts" id="mail-counts" aria-label="כמות הודעות לדוגמה לפי תצוגה">
+<li>חדר הקריאה <strong id="mail-count-reading">–</strong></li><li>חשוב למעקב <strong id="mail-count-follow">–</strong></li><li>צריך תשובה <strong id="mail-count-reply">–</strong></li>
+</ul>
+<ul id="mail-previews" class="mail-previews" aria-label="הצצה להודעות בדיוניות"></ul>
+<p id="mail-widget-status" role="status">טוען את ההדגמה…</p>
+</section>
+<div class="toolbar">
+<label for="search">חיפוש ברשומות</label>
+<input id="search" type="search" placeholder="לפי כותרת, סטטוס או תיאור" disabled>
+<p id="status" role="status">טוען את קובץ הנתונים המקומי…</p>
+</div>
+<div id="overview" class="overview" aria-label="פרקי לוח הבקרה"></div>
+<noscript>יש להפעיל JavaScript כדי להציג את לוח הבקרה.</noscript>
+<footer>הדגמה לא מקוונת · הבית ומרכז הדואר · ללא חיבורים חיצוניים</footer>
+</main></template>
+<template id="mail-template"><style>*{box-sizing:border-box} :host{display:block;color-scheme:dark}:host{min-height:100vh;margin:0;background:#090909;color:#f4f4f6;font:16px/1.58 system-ui,sans-serif}.shell{max-width:820px;margin:auto;padding:24px 16px 50px}header{margin-bottom:20px}.brand{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.76rem;letter-spacing:.08em;font-weight:700;color:#aab0bb}.brand a{color:#aab0bb;text-decoration-color:#595d66;text-underline-offset:4px}.offline .topnav{display:none}.demo{display:inline-block;padding:4px 9px;border-radius:20px;background:#252217;color:#f5dc90;border:1px solid #544926;font-size:.72rem;margin-top:22px;font-weight:700}h1{font-size:clamp(2rem,8vw,4rem);line-height:1.1;letter-spacing:-.04em;margin:.25em 0 .15em}header p,.explain{color:#aeb2bd;margin:.4em 0;max-width:58ch}section{border:1px solid #2a2b30;border-radius:17px;background:#121214;overflow:hidden}.topnav{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;padding:5px;background:#121214;border:1px solid #313136;border-radius:11px}.topnav a{color:#b7bdc6;padding:5px 9px;border-radius:7px;text-underline-offset:4px;font-size:.84rem;text-decoration:none}.topnav a[aria-current=page]{background:#282b31;color:#fff;font-weight:700}.topnav a:hover{text-decoration:underline}nav[role=tablist]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px;border-bottom:1px solid #2a2b30;background:#0e0e10}button,input{font:inherit;color:inherit}nav button{background:transparent;border:1px solid transparent;border-radius:9px;line-height:1.25;min-height:52px;padding:5px 5px;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:7px;color:#b7bdc6;font-size:clamp(.78rem,3.45vw,.98rem);min-width:0}nav button[aria-selected=true]{background:#25282d;border-color:#50515a;color:#fff;font-weight:700}.count{display:inline-block;color:#b4c8aa;background:#292e26;border-radius:30px;padding:2px 6px;font-size:.75rem;font-weight:600;flex-shrink:0}.pane{padding:12px clamp(10px,4vw,22px) 17px}.explain{min-height:2.6em;font-size:.92rem}.search{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.search label{font-size:.84rem;color:#bfc2ca}.search input{max-width:260px;width:100%;min-height:40px;min-width:0;border:1px solid #42434b;border-radius:9px;background:#08080a;padding:7px 10px}ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}li{border:1px solid #303138;background:#17171a;border-radius:12px;padding:11px 12px;min-width:0;overflow-wrap:anywhere}li p{margin:3px 0;font-size:.9rem;color:#bfc2cb}.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3px 8px;font-size:.73rem;color:#aeb7c7}h2{font-size:1.04rem;margin:.28em 0;font-weight:700}#status{font-size:.85rem;color:#bbc1cc;margin:.8em 0 .1em;min-height:1.4em}footer{font-size:.81rem;color:#aeb2bd;margin-top:14px}a:focus-visible,button:focus-visible,input:focus-visible,[role=tabpanel]:focus-visible{outline:2px solid #d0e9bb;outline-offset:2px}@media(max-width:395px){nav button{flex-direction:column;gap:3px}.search label{width:100%}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+h1:focus{outline:none}</style><main class="shell">
+<header><div class="brand"><span lang="en" dir="ltr">DANIEL OS / MAIL</span></div>
+<nav class="topnav" aria-label="ניווט Daniel OS"><a href="#home">לוח בקרה</a><a href="#mail" aria-current="page">מרכז הדואר</a></nav>
+<span class="demo">הדגמה · הודעות בדיוניות בלבד</span><h1 tabindex="-1">מרכז הדואר</h1>
+<p>מה לקרוא, על מה לשים עין ולמי לחזור. שלוש תצוגות נפרדות, בלי שינוי בתיבת הדואר.</p></header>
+<section aria-label="תצוגות דואר">
+<nav role="tablist" aria-label="חלוקת ההודעות">
+<button type="button" role="tab" id="tab-reading" aria-controls="pane" aria-selected="true" tabindex="0"><span>חדר הקריאה</span><span class="count" id="count-reading" aria-hidden="true">0</span></button>
+<button type="button" role="tab" id="tab-follow" aria-controls="pane" aria-selected="false" tabindex="-1"><span>חשוב למעקב</span><span class="count" id="count-follow" aria-hidden="true">0</span></button>
+<button type="button" role="tab" id="tab-reply" aria-controls="pane" aria-selected="false" tabindex="-1"><span>צריך תשובה</span><span class="count" id="count-reply" aria-hidden="true">0</span></button>
+</nav>
+<div class="pane" id="pane" role="tabpanel" aria-labelledby="tab-reading" tabindex="0">
+<p class="explain" id="description"></p>
+<div class="search"><label for="search">חיפוש בתצוגה הנוכחית</label><input id="search" type="search" maxlength="160" placeholder="נושא, שולח או תקציר" autocomplete="off"></div>
+<ol id="items"></ol><p role="status" aria-live="polite" id="status"></p></div></section>
+<footer>Gmail אינו מחובר. אין כאן דואר אמיתי, פתיחת הודעות או שליחה.</footer>
+<noscript>יש להפעיל JavaScript כדי להציג את ההדגמה.</noscript>
+</main></template>
+<noscript>יש להפעיל JavaScript כדי להציג את ההדגמה.</noscript>
+<script id="preview-logic">
+'use strict';
+const host=document.getElementById('preview'), shadow=host.attachShadow({mode:'open'}), templates={home:document.getElementById('home-template'),mail:document.getElementById('mail-template')};
+const scoped={getElementById:id=>shadow.getElementById(id),createElement:tag=>document.createElement(tag)};
+const fixture={"version":1,"items":[{"id":"demo-r1","category":"reading","sender":"ניוזלטר מאקרו לדוגמה","subject":"שלושה גרפים לשבוע מסחר","hint":"מהדורה לדוגמה: סנטימנט, ריביות ויומן אירועים.","receivedAt":"2026-12-01T08:20:00.000Z"},{"id":"demo-r2","category":"reading","sender":"מעבדת מחקר לדוגמה","subject":"איך לבחור מדד להשוואת אסטרטגיות","hint":"כתבה לדוגמה על בחירת מדד ייחוס לפני הרצת בדיקה.","receivedAt":"2026-12-01T07:30:00.000Z"},{"id":"demo-f1","category":"follow","sender":"יומן לדוגמה","subject":"הזמנה לפגישת תכנון","hint":"כדאי לבדוק את פרטי הפגישה. אין בקשת תשובה ישירה בדוגמה הזאת.","receivedAt":"2026-12-01T08:14:00.000Z"},{"id":"demo-f2","category":"follow","sender":"שירות חשבון לדוגמה","subject":"עדכון על מסמך חשבון חדש","hint":"דוגמה לעדכון אישי שחשוב לבדוק, לא להודעה שמחכה לתשובה.","receivedAt":"2026-12-01T07:20:00.000Z"},{"id":"demo-a1","category":"reply","sender":"איש צוות לדוגמה","subject":"איזה מועד מתאים לסקירה?","hint":"בקשה ישירה לבחור בין שתי שעות. לא תישלח תשובה מהתצוגה הזאת.","receivedAt":"2026-12-01T08:40:00.000Z"},{"id":"demo-a2","category":"reply","sender":"עמיתה לדוגמה","subject":"האם נוכל לעבור על המצגת יחד?","hint":"שאלה אישית שמחכה לתגובה.","receivedAt":"2026-12-01T06:20:00.000Z"}]};
+const demoTemplate="\u003cscript id=\"demo-data\" type=\"application/json\">{\"version\":1,\"items\":[{\"id\":\"demo-r1\",\"category\":\"reading\",\"sender\":\"ניוזלטר מאקרו לדוגמה\",\"subject\":\"שלושה גרפים לשבוע מסחר\",\"hint\":\"מהדורה לדוגמה: סנטימנט, ריביות ויומן אירועים.\",\"receivedAt\":\"2026-12-01T08:20:00.000Z\"},{\"id\":\"demo-r2\",\"category\":\"reading\",\"sender\":\"מעבדת מחקר לדוגמה\",\"subject\":\"איך לבחור מדד להשוואת אסטרטגיות\",\"hint\":\"כתבה לדוגמה על בחירת מדד ייחוס לפני הרצת בדיקה.\",\"receivedAt\":\"2026-12-01T07:30:00.000Z\"},{\"id\":\"demo-f1\",\"category\":\"follow\",\"sender\":\"יומן לדוגמה\",\"subject\":\"הזמנה לפגישת תכנון\",\"hint\":\"כדאי לבדוק את פרטי הפגישה. אין בקשת תשובה ישירה בדוגמה הזאת.\",\"receivedAt\":\"2026-12-01T08:14:00.000Z\"},{\"id\":\"demo-f2\",\"category\":\"follow\",\"sender\":\"שירות חשבון לדוגמה\",\"subject\":\"עדכון על מסמך חשבון חדש\",\"hint\":\"דוגמה לעדכון אישי שחשוב לבדוק, לא להודעה שמחכה לתשובה.\",\"receivedAt\":\"2026-12-01T07:20:00.000Z\"},{\"id\":\"demo-a1\",\"category\":\"reply\",\"sender\":\"איש צוות לדוגמה\",\"subject\":\"איזה מועד מתאים לסקירה?\",\"hint\":\"בקשה ישירה לבחור בין שתי שעות. לא תישלח תשובה מהתצוגה הזאת.\",\"receivedAt\":\"2026-12-01T08:40:00.000Z\"},{\"id\":\"demo-a2\",\"category\":\"reply\",\"sender\":\"עמיתה לדוגמה\",\"subject\":\"האם נוכל לעבור על המצגת יחד?\",\"hint\":\"שאלה אישית שמחכה לתגובה.\",\"receivedAt\":\"2026-12-01T06:20:00.000Z\"}]}\u003c/script>";
+function runHome(document,demoTemplate){
+const groups = Object.freeze([
+  ['projects', 'פרויקטים'], ['tasks', 'משימות'],
+  ['research', 'סטטוס מחקרים'], ['sessions', 'סיכומי עבודה']
+]);
+
+function validateDashboard(input) {
+  if (!input || input.schemaVersion !== 1) throw Error('Unsupported schemaVersion');
+  const ids = new Set();
+  for (const [key] of groups) {
+    if (!Array.isArray(input[key])) throw Error('Missing collection: ' + key);
+    for (const item of input[key]) {
+      if (!item || typeof item.id !== 'string' || !item.id.trim() || ids.has(item.id) ||
+          typeof item.title !== 'string' || !item.title.trim() ||
+          ['status', 'detail'].some(name => item[name] !== undefined && typeof item[name] !== 'string')) {
+        throw Error('Invalid or duplicate record in ' + key);
+      }
+      ids.add(item.id);
+    }
+  }
+  return input;
+}
+
+const normalize = value => value.normalize('NFKC').trim().toLocaleLowerCase('he');
+function matchRecords(items, query) {
+  const terms = normalize(query).split(/\s+/u).filter(Boolean);
+  return items.filter(item => {
+    const text = normalize([item.title, item.status, item.detail].filter(Boolean).join(' '));
+    return terms.every(term => text.includes(term));
+  });
+}
+
+
+const list = document.getElementById('overview');
+const search = document.getElementById('search');
+const status = document.getElementById('status');
+function node(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+function render(data, term = '') {
+  const panes = [];
+  let count = 0;
+  for (const [key, label] of groups) {
+    const visible = matchRecords(data[key], term);
+    count += visible.length;
+    const panel = node('section', undefined, 'panel');
+    const head = node('header');
+    const title = node('h2', label);
+    title.id = key;
+    panel.setAttribute('aria-labelledby', key);
+    head.append(title, node('span', String(visible.length), 'count'));
+    panel.append(head);
+    if (!visible.length) {
+      panel.append(node('p', term.trim() ? 'אין תוצאות תואמות' : 'עדיין לא נוספו רשומות', 'empty'));
+    } else {
+      const records = node('ul');
+      for (const item of visible) {
+        const card = node('li', undefined, 'record');
+        card.append(node('h3', item.title));
+        if (item.status) card.append(node('span', item.status, 'badge'));
+        if (item.detail) card.append(node('p', item.detail));
+        records.append(card);
+      }
+      panel.append(records);
+    }
+    panes.push(panel);
+  }
+  list.replaceChildren(...panes);
+  status.textContent = term.trim() ? 'רשומות תואמות: ' + count : 'רשומות בלוח: ' + count;
+}
+
+
+const demoDashboard=validateDashboard({
+  "schemaVersion": 1,
+  "projects": [],
+  "tasks": [],
+  "research": [],
+  "sessions": []
+});
+render(demoDashboard);
+search.disabled=false;
+search.addEventListener('input',()=>render(demoDashboard,search.value));
+
+const keys=['reading','follow','reply'];
+const labels={reading:'חדר הקריאה',follow:'חשוב למעקב',reply:'צריך תשובה'};
+function deriveWidget(page){
+  // The offline demo document is the single fixture source. Extract JSON only; do not inject or parse its HTML.
+  if(typeof page!=='string'||page.length>100000)throw Error('mail-demo-shape');
+  const found=page.match(/<script id="demo-data" type="application\/json">([^<]*)<\/script>/);
+  if(!found)throw Error('mail-demo-shape');
+  const {version,items}=JSON.parse(found[1]);
+  if(version!==1||!Array.isArray(items)||items.length>500)throw Error('mail-demo-shape');
+  const counts=Object.fromEntries(keys.map(key=>[key,0])), seen=new Set(), latest={};
+  for(const x of items){
+    if(!x||typeof x.id!=='string'||!/^demo-[a-z0-9]+$/.test(x.id)||seen.has(x.id)||!keys.includes(x.category)||
+      typeof x.subject!=='string'||!x.subject.trim()||x.subject.length>300||!Number.isFinite(Date.parse(x.receivedAt)))throw Error('mail-demo-shape');
+    seen.add(x.id);
+    counts[x.category]++;
+    if(Object.hasOwn(labels,x.category)&&(!latest[x.category]||x.receivedAt>latest[x.category].receivedAt))latest[x.category]=x;
+  }
+  return {counts,preview:['follow','reply','reading'].filter(key=>latest[key]).map(key=>({key,label:labels[key],subject:latest[key].subject}))};
+}
+
+const {counts,preview}=deriveWidget(demoTemplate);
+for(const key of keys)document.getElementById('mail-count-'+key).textContent=String(counts[key]);
+document.getElementById('mail-previews').replaceChildren(...preview.map(item=>{
+ const li=document.createElement('li'),label=document.createElement('small'),subject=document.createElement('a');
+ label.textContent=item.label;subject.textContent=item.subject;subject.href='#mail/'+item.key;subject.dir='auto';li.append(label,subject);return li;
+}));
+document.getElementById('mail-widget-status').textContent='';
+
+}
+function runMail(document,fixture,firstTab,history){
+
+const CATEGORIES={
+  reading:{label:'חדר הקריאה',description:'ניוזלטרים ועדכונים שבחרת להשאיר לקריאה. לא משימות ולא תשובות דחופות.',empty:'אין ניוזלטרים בתצוגה הזאת.'},
+  follow:{label:'חשוב למעקב',description:'עדכונים אישיים או לוגיסטיים שצריך לזכור, גם כשלא מחכים ממך לתשובה.',empty:'אין פריטים למעקב בתצוגה הזאת.'},
+  reply:{label:'צריך תשובה',description:'הודעות אישיות שפונות אליך בשאלה או מבקשות תשובה ישירה.',empty:'אין הודעות שמחכות לתשובה בתצוגה הזאת.'},
+};
+const categoryKeys=Object.keys(CATEGORIES);
+const MAX_ITEMS=500, stamp=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
+function normalizeMail(input){
+  if(!input||input.version!==1||!Array.isArray(input.items)||input.items.length>MAX_ITEMS)throw new Error('invalid-mail-list');
+  const seen=new Set();
+  const string=(value,max)=>typeof value==='string'&&value.trim().length>0&&value.length<=max;
+  const items=input.items.map(item=>{
+    if(!item||!Object.hasOwn(CATEGORIES,item.category)||!string(item.id,160)||seen.has(item.id)||
+      !string(item.sender,160)||!string(item.subject,300)||!string(item.hint,500)||
+      typeof item.receivedAt!=='string'||!stamp.test(item.receivedAt)||
+      !Number.isFinite(Date.parse(item.receivedAt))||new Date(item.receivedAt).toISOString()!==item.receivedAt)throw new Error('invalid-mail-item');
+    seen.add(item.id);
+    return {id:item.id,category:item.category,sender:item.sender,subject:item.subject,hint:item.hint,receivedAt:item.receivedAt};
+  });
+  return items.sort((a,b)=>b.receivedAt.localeCompare(a.receivedAt)||a.id.localeCompare(b.id));
+}
+function getMail(items,category,query=''){
+  const search=query.trim().normalize('NFKC').toLocaleLowerCase('he');
+  return items.filter(item=>item.category===category&&(!search||[item.sender,item.subject,item.hint].some(value=>value.normalize('NFKC').toLocaleLowerCase('he').includes(search))));
+}
+/* end-mail-model */
+const $=id=>document.getElementById(id);
+const buttons=categoryKeys.map(key=>$('tab-'+key));
+const list=$('items'),panel=$('pane'),search=$('search'),status=$('status'),desc=$('description');
+const format=new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',dateStyle:'short',timeStyle:'short'});
+let items=[],active=firstTab,invalidFixture=false;
+
+try{items=normalizeMail(fixture);}
+catch{invalidFixture=true;}
+function node(tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;}
+function render(){
+  const filtered=getMail(items,active,search.value);
+  for(const [index,key] of categoryKeys.entries()){
+    const selected=key===active;
+    buttons[index].setAttribute('aria-selected',String(selected));
+    buttons[index].tabIndex=selected?0:-1;
+    $('count-'+key).textContent=String(getMail(items,key).length);
+  }
+  panel.setAttribute('aria-labelledby','tab-'+active);
+  desc.textContent=CATEGORIES[active].description;
+  list.replaceChildren();
+  for(const item of filtered){
+    const li=node('li',''), meta=node('div','','meta'), who=node('span',item.sender), stamp=node('time',format.format(new Date(item.receivedAt)));
+    who.dir='auto';stamp.dateTime=item.receivedAt;meta.append(who,stamp);
+    const title=node('h2',item.subject), hint=node('p',item.hint);
+    title.dir=hint.dir='auto';
+    li.append(meta,title,hint);list.append(li);
+  }
+  status.textContent=invalidFixture?'לא ניתן לטעון את נתוני ההדגמה.':filtered.length?String(filtered.length)+' פריטים לדוגמה':search.value.trim()?'אין תוצאות לחיפוש.':CATEGORIES[active].empty;
+}
+function select(index,focus=false){
+  active=categoryKeys[index];
+  try{history.replaceState(null,'','#mail/'+active);}catch{}
+  render();if(focus)buttons[index].focus();
+}
+
+for(const [index,button] of buttons.entries()){
+  button.addEventListener('click',()=>select(index));
+  button.addEventListener('keydown',event=>{
+    const n=buttons.length;
+    const next={ArrowLeft:(index+1)%n,ArrowRight:(index+n-1)%n,Home:0,End:n-1}[event.key];
+    if(next===undefined)return;event.preventDefault();select(next,true);
+  });
+}
+search.addEventListener('input',render);
+render();
+
+}
+function route(){
+  const match=location.hash.match(/^#mail(?:\/(reading|follow|reply))?$/);
+  return match?{view:'mail',tab:match[1]||'reading'}:{view:'home'};
+}
+function show(focusHeading=false){
+  const {view,tab}=route();
+  shadow.replaceChildren(templates[view].content.cloneNode(true));
+  document.title=view==='mail'?'Daniel OS | מרכז הדואר':'Daniel OS | לוח בקרה אישי';
+  if(view==='mail')runMail(scoped,fixture,tab,history);else runHome(scoped,demoTemplate);
+  if(focusHeading){window.scrollTo(0,0);shadow.querySelector('h1').focus({preventScroll:true});}
+}
+window.addEventListener('hashchange',()=>show(true));
+show();
+
+</script></body></html>
