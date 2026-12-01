@@ -43,3 +43,22 @@ node server.mjs
 יש לבחור "חיבור ספק מקומי" ולאשר ידנית כל שליחה. רק הספק הנבחר מקבל חלון הקשר (עד 24 הודעות ועד 24,000 תווים, כולל ההודעה הנוכחית ותשובות קודמות). הספק יחיל מדיניות נתונים וחיוב משלו; אל תשלחו מידע רגיש. הודעות אינן נשמרות בצד השרת. השרת מיועד למחשב אישי, אינו מערכת הרשאות למשתמשים מרובים, ואין לחשוף או לפרוס אותו. לא בוצעו קריאות אמיתיות במסגרת הבדיקות. מיפוי הבקשות של הספקים נבדק מול תשובות מדומות: `node --test model.test.mjs providers.test.mjs`.
 
 מסמכים רשמיים: [OpenAI Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create), [Anthropic Messages](https://platform.claude.com/docs/en/api/messages), [Gemini generateContent](https://ai.google.dev/api/generate-content).
+
+## היומן שלי היום: Google Calendar (קריאה בלבד)
+
+זהו חיבור אופציונלי ליישום מקומי בלבד. הוא משתמש ב־Supabase Auth כדי לאמת את בעל החשבון, ולא שומר אירועים ב־Supabase. אין יצירה/עריכה/מחיקה ביומן, גישת שירות למסד, סריקה של יומנים אחרים, אחסון אירועים בדפדפן, או העברה למודלי AI. שרת Node 22+ מאזין ל־127.0.0.1 בלבד. אין לפרוס או להעביר את הפורט לציבור.
+
+### הגדרה חד־פעמית
+
+1. בפרויקט Supabase **ייעודי** שהבעלים מבקש להגדיר, צור ידנית משתמש Auth אחד עם אימייל מאומת וסיסמה ייחודית. השאר הרשמה עצמית ואנונימית כבויות. רשום במנהל סודות את URL מסוג `https://<ref>.supabase.co`, מפתח Publishable (לא Service Role), UUID והאימייל המדויק. הקוד מאמת את Access Token מול Auth ובודק UUID ואימייל בכל בקשה. אין צורך בטבלאות או במיגרציה.
+2. בפרויקט Google Cloud **ייעודי**, הפעל Google Calendar API והגדר OAuth Client מסוג Web application. אשר URI מדויק `http://127.0.0.1:8765/api/calendar/callback` והוסף את החשבון הנבחר כ־Test user אם המסך במצב External / Testing. Scope יחיד ומוגבל: `https://www.googleapis.com/auth/calendar.events.owned.readonly`. הקוד עצמו קורא רק ל־`primary/events`. בדוק בחלון ההסכמה שזה החשבון שמחזיק את היומן הראשי הרצוי; בזרימה זו Google ו־Supabase הם חשבונות נפרדים מבחינה טכנית.
+3. ספק לתהליך בלבד את משתני הסביבה הבאים. לא לפתוח אותם בדפדפן ולא להכניס ל־Git. צור מפתח הצפנה אקראי בן 32 בתים, למשל `openssl rand -hex 32`, ושמור אותו במנהל סודות. התיקייה כברירת מחדל היא `~/.daniel-os-private`. אם מגדירים מסלול חלופי, שים אותו מחוץ לריפו, בתיקייה פרטית בהרשאות 0700. הקובץ המוצפן דורש 0600. המפתח ונתוני האימות אינם נשמרים בקוד.
+   
+   `DANIEL_OS_CALENDAR=1`, `DOS_SUPABASE_URL`, `DOS_SUPABASE_PUBLISHABLE_KEY`, `DOS_OWNER_ID`, `DOS_OWNER_EMAIL`, `DOS_GOOGLE_CLIENT_ID`, `DOS_GOOGLE_CLIENT_SECRET`, `DOS_GOOGLE_VAULT_KEY`, `DOS_PRIVATE_DIR` (אופציונלי).
+4. הרץ `node server.mjs`; פתח רק `http://127.0.0.1:8765/calendar`. התחבר ב־Daniel OS, לחץ על חיבור Google ובחר ידנית את החשבון. ההתחברות המקומית פגה לאחר עד שעה או הפעלה מחדש של השרת. הרשאת Google נשמרת מוצפנת מקומית ותלויה במדיניות Google; ב־External/Testing, הרשאת הרענון ל־Calendar צפויה לפוג כעבור שבעה ימים. אפשר להתחבר מחדש כשהממשק מציג שההרשאה פגה. יציאה מ־Daniel OS לא שוללת את הרשאת Google; את השלילה מבצעים בהגדרות חשבון Google.
+
+העמוד קורא אירועים ליום הנוכחי ב־Asia/Jerusalem בפתיחה, מדי כשלוש דקות בחזית ובחצות ישראל. הוא מציג כותרת, שעות, מיקום וקישור Google כשקיימים, ומסמן ימים שלמים, מופעים חוזרים וחפיפה בין אירועים מתוזמנים. ביטולים לא מוצגים. אם יש כשל, לא מוצגים אירועים ישנים כאילו היו עדכניים.
+
+בדיקות מבודדות: `node --test calendar.test.mjs`. הבדיקות משתמשות בנתונים מדומים בלבד; לא בוצעו הסכמה או קריאות Google/Supabase לחשבון אמיתי.
+
+[Supabase Auth getUser](https://supabase.com/docs/reference/javascript/auth-getuser) · [Google OAuth](https://developers.google.com/identity/protocols/oauth2/web-server) · [Calendar scopes](https://developers.google.com/workspace/calendar/api/auth) · [Google Events list](https://developers.google.com/workspace/calendar/api/v3/reference/events/list)

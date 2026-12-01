@@ -1,17 +1,19 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {normalize,connectProvider} from './providers.mjs';
+import {createCalendar} from './calendar-server.mjs';
 
 const host='127.0.0.1', port=8765, origin='http://'+host+':'+port;
 const staticFiles=new Map([
   ['/','index.html'],['/index.html','index.html'],['/chat','chat.html'],['/chat.html','chat.html'],
+  ['/calendar','calendar.html'],['/calendar.html','calendar.html'],['/calendar-ui.mjs','calendar-ui.mjs'],
   ['/style.css','style.css'],['/dashboard.mjs','dashboard.mjs'],['/model.mjs','model.mjs'],
   ['/data/dashboard.json','data/dashboard.json'],
 ]);
 const types={html:'text/html',json:'application/json',mjs:'text/javascript',css:'text/css'};
 const common={'cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-frame-options':'DENY'};
-function reply(res,status,body,type='application/json'){
-  res.writeHead(status,{...common,'content-type':type+'; charset=utf-8'});
+function reply(res,status,body,type='application/json',headers={}){
+  res.writeHead(status,{...common,...headers,'content-type':type+'; charset=utf-8'});
   res.end(body);
 }
 function error(res,status,code){reply(res,status,JSON.stringify({error:code}));}
@@ -24,11 +26,20 @@ async function parse(req) {
   }
   return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
+const calendar=createCalendar({origin,reply});
 const server=createServer(async (req,res)=>{
   if(req.headers.host!==host+':'+port) return error(res,403,'local-host-required');
-  if(req.method==='GET'&&staticFiles.has(req.url)) {
-    const path=staticFiles.get(req.url);
-    try {return reply(res,200,await readFile(new URL(path,import.meta.url)),types[path.split('.').pop()]);}
+  let request;
+  try {request=new URL(req.url,origin);} catch {return error(res,400,'invalid-path');}
+  if(request.origin!==origin||!req.url.startsWith('/')||req.url.startsWith('//'))return error(res,400,'invalid-path');
+  const path=request.pathname;
+  if(path.startsWith('/api/calendar/')) {
+    if(Number(req.headers['content-length'])>160000) return error(res,413,'too-large');
+    return calendar(req,res,parse);
+  }
+  if(req.method==='GET'&&staticFiles.has(path)) {
+    const asset=staticFiles.get(path);
+    try {return reply(res,200,await readFile(new URL(asset,import.meta.url)),types[asset.split('.').pop()]);}
     catch {return error(res,500,'file-not-available');}
   }
   if(req.url!=='/api/chat'||req.method!=='POST') return error(res,404,'not-found');
