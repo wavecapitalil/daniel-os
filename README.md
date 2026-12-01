@@ -62,3 +62,15 @@ node server.mjs
 בדיקות מבודדות: `node --test calendar.test.mjs`. הבדיקות משתמשות בנתונים מדומים בלבד; לא בוצעו הסכמה או קריאות Google/Supabase לחשבון אמיתי.
 
 [Supabase Auth getUser](https://supabase.com/docs/reference/javascript/auth-getuser) · [Google OAuth](https://developers.google.com/identity/protocols/oauth2/web-server) · [Calendar scopes](https://developers.google.com/workspace/calendar/api/auth) · [Google Events list](https://developers.google.com/workspace/calendar/api/v3/reference/events/list)
+
+## מרכז הדואר (הדגמה ללא Gmail)
+
+בלוח הבקרה יש קישור קבוע בתפריט העליון וכרטיס קומפקטי: שלוש ספירות, ועד שלוש שורות נושא מקושרות ללשונית המתאימה, אחת מכל קטגוריה. הכרטיס ותצוגת הדואר משתמשים באותו קובץ הדגמה של מרכז הדואר. `node server.mjs` ואז http://127.0.0.1:8765/mail ; לחלופין פתח את `mail.html` ישירות לתצוגה מקומית ללא שרת. הדוגמאות בדיוניות בלבד. אין גישה לתיבה, קישורים להודעות, שינוי סטטוס, פתיחה, שליחה, תיוג, ארכוב, או שמירה מקומית של הודעות.
+
+- **חדר הקריאה:** ניוזלטרים ותוכן לקריאה.
+- **חשוב למעקב:** הזמנות, מועדים, ענייני חשבון ועדכונים אישיים שלא בהכרח דורשים תשובה.
+- **צריך תשובה:** שאלה או בקשה אישית שמחכה לתשובה ישירה.
+
+החוזה המקומי הוא מעטפה `{version: 1, items: [...]}` ל־500 רשומות לכל היותר. כל פריט כולל `id, category, sender, subject, hint, receivedAt`, עם קטגוריה `reading|follow|reply` ותאריך UTC בתבנית ISO. המודל מציג רק את השדות האלה, דוחה קטגוריות לא מוכרות ומזהים כפולים, ומסדר מהחדש לישן. הנתונים מוצגים כטקסט, לא HTML. הקוד לא מסווג או מסכם דואר; שילוב עתידי עם דואר חי חייב להיות מאחורי אימות בעלים, מוגבל לקריאה וטעון בדיקה נפרדת. לעולם אין להכניס דואר אמיתי ל־Git או לקובץ הדגמה.
+
+בדיקות: `node --test mail.test.mjs`.

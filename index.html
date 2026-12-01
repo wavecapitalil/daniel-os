@@ -7,13 +7,23 @@
 <link rel="stylesheet" href="style.css">
 <body>
 <main>
+<nav class="dos-nav" aria-label="ניווט Daniel OS"><a href="./index.html" aria-current="page">לוח בקרה</a><a href="./chat.html">שיחה</a><a href="./calendar.html">יומן</a><a href="./mail.html">מרכז הדואר</a></nav>
 <header>
 <p class="eyebrow" lang="en" dir="ltr">DANIEL OS / 01</p>
 <h1>לוח בקרה אישי</h1>
 <p class="intro">פרויקטים, משימות, מחקר וסיכומי עבודה במקום אחד.</p>
-<p><a class="chat-link" href="./chat.html">פתח את השיחה המשותפת · GPT, Claude, Gemini</a></p>
-<p><a class="chat-link" href="./calendar.html">פתח את היומן שלי</a></p>
 </header>
+<section class="mail-widget" aria-labelledby="mail-widget-title">
+<header class="mail-widget-head">
+<h2 id="mail-widget-title"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4.4 7.3 7.6 5.5 7.6-5.5"/></svg> מרכז הדואר</h2>
+<a class="chat-link" href="./mail.html">פתח את המרכז<span aria-hidden="true"> ←</span></a></header>
+<p class="mail-widget-demo">הדגמה בלבד · Gmail אינו מחובר</p>
+<ul class="mail-counts" id="mail-counts" aria-label="כמות הודעות לדוגמה לפי תצוגה">
+<li>חדר הקריאה <strong id="mail-count-reading">–</strong></li><li>חשוב למעקב <strong id="mail-count-follow">–</strong></li><li>צריך תשובה <strong id="mail-count-reply">–</strong></li>
+</ul>
+<ul id="mail-previews" class="mail-previews" aria-label="הצצה להודעות בדיוניות"></ul>
+<p id="mail-widget-status" role="status">טוען את ההדגמה…</p>
+</section>
 <div class="toolbar">
 <label for="search">חיפוש ברשומות</label>
 <input id="search" type="search" placeholder="לפי כותרת, סטטוס או תיאור" disabled>
@@ -24,5 +34,6 @@
 <footer>תצוגה מקומית · מקור הנתונים: <code dir="ltr">data/dashboard.json</code> · ללא חיבורים חיצוניים</footer>
 </main>
 <script type="module" src="dashboard.mjs"></script>
+<script type="module" src="mail-widget.mjs"></script>
 </body>
 </html>

@@ -7,6 +7,7 @@ const host='127.0.0.1', port=8765, origin='http://'+host+':'+port;
 const staticFiles=new Map([
   ['/','index.html'],['/index.html','index.html'],['/chat','chat.html'],['/chat.html','chat.html'],
   ['/calendar','calendar.html'],['/calendar.html','calendar.html'],['/calendar-ui.mjs','calendar-ui.mjs'],
+  ['/mail','mail.html'],['/mail.html','mail.html'],['/mail-widget.mjs','mail-widget.mjs'],
   ['/style.css','style.css'],['/dashboard.mjs','dashboard.mjs'],['/model.mjs','model.mjs'],
   ['/data/dashboard.json','data/dashboard.json'],
 ]);
