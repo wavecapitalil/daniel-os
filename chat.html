@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Daniel OS | שיחה אחת</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f1f7fa;background:#101720;font:16px/1.55 system-ui,sans-serif}main{max-width:780px;margin:auto;padding:28px 16px 48px}h1{margin:.25rem 0;font-size:clamp(1.8rem,6vw,3rem)}header p{margin:.35rem 0 1.2rem;color:#b8c7d4}header small{color:#72e5b8;font-weight:650;letter-spacing:.09em}section,form{border:1px solid #34495c;background:#182531;border-radius:16px;padding:clamp(12px,4vw,20px)}.toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.toolbar div{flex:1 1 180px}.toolbar p{flex:1 0 100%;margin:0;color:#b8c7d4;font-size:.92rem}select,textarea,button{display:block;width:100%;border:1px solid #60798a;border-radius:9px;background:#101720;color:white;font:inherit;padding:9px 12px}label{display:block;margin-bottom:4px}textarea{resize:vertical;min-height:84px}button{width:auto;cursor:pointer}button:disabled{opacity:.5;cursor:wait}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #72e5b8;outline-offset:2px}#send{background:#a1f3d1;color:#14251f;border-color:#a1f3d1;font-weight:700}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#messages{min-height:140px;margin:12px 0;display:grid;gap:9px;max-height:55vh;overflow:auto}article{border:1px solid #354b60;background:#14202b;border-radius:12px;padding:10px 13px;min-width:0;overflow-wrap:anywhere}article.user{background:#1c3a37}article p{white-space:pre-wrap;margin:4px 0;color:#e3eef2}article strong{color:#9ff2cd}#feedback,footer{font-size:.9rem;color:#b8c7d4}#feedback{min-height:1.5em;margin-bottom:0}footer{margin-top:12px}
+</style>
+<main>
+<header><small lang="en" dir="ltr">DANIEL OS / CHAT</small><h1>שיחה אחת, שלושה מודלים</h1><p>מחליפים מודל וממשיכים באותו שרשור.</p></header>
+<section class="toolbar" aria-label="בחירת ספק ומצב">
+<div><label for="model">מודל</label><select id="model"><option value="gpt">GPT</option><option value="claude">Claude</option><option value="gemini">Gemini</option></select></div>
+<div><label for="mode">מצב</label><select id="mode"><option value="demo">הדגמה מקומית</option><option value="live">חיבור ספק מקומי (נדרש שרת מוגדר)</option></select></div>
+<p id="modeHint"></p></section>
+<section id="messages" role="log" aria-label="הודעות השיחה"></section>
+<form id="composer"><label for="message">הודעה</label><textarea id="message" maxlength="4000" required placeholder="נסה לשתף פרט דמיוני כדי לבדוק שהשרשור נשמר" dir="auto"></textarea>
+<div class="buttons"><button id="send" type="submit">שלח</button><button id="clear" type="button">נקה שיחה מקומית</button></div><p id="feedback" role="status"></p></form>
+<footer>עד 200 הודעות בדפדפן הזה בלבד. אין סנכרון בין מכשירים. בחיבור ספק, נשלחות עד 24 הודעות קודמות/נוכחיות בכפוף למגבלת אורך.</footer>
+<noscript>ההדגמה דורשת JavaScript.</noscript>
+</main>
+<script>
+const models={gpt:'GPT',claude:'Claude',gemini:'Gemini'};
+const valid=m=>Object.hasOwn(models,m);
+const key='daniel-os-chat-v1';
+const cap=200, textLimit=4000;
+const $=id=>document.getElementById(id);
+const model=$('model'), mode=$('mode'), form=$('composer'), input=$('message'), list=$('messages'), feedback=$('feedback'), clear=$('clear'), send=$('send');
+let storage, busy=false, draft='', state={model:'gpt',messages:[]};
+try {
+  storage=window.localStorage;
+  const saved=JSON.parse(storage.getItem(key)||'null');
+  if (saved && saved.version===1 && Array.isArray(saved.messages)) {
+    state.model=valid(saved.model)?saved.model:'gpt';
+    state.messages=saved.messages.slice(-cap).filter(m=>m && typeof m.text==='string' && m.text.length<=textLimit &&
+      (m.role==='user'||(m.role==='assistant' && valid(m.model) && (m.mode==='demo'||m.mode==='live'))));
+  }
+} catch { /* page still usable in memory */ }
+function save() {
+  try { storage.setItem(key,JSON.stringify({...state,version:1})); return true; } catch { return false; }
+}
+function status(message='') {
+  try {
+    if (!storage) throw Error();
+    storage.getItem(key);
+  } catch { message+=(message?' ':'')+'השמירה המקומית אינה זמינה בדפדפן הזה.'; }
+  feedback.textContent=message;
+}
+function persist(message='') { status(save()?message:(message?message+' ':'')+'לא ניתן לשמור, השיחה נשמרת רק עד לסגירה.'); }
+function render() {
+  if (!state.messages.length) list.textContent='עדיין אין הודעות. נסה לתת פרט, להחליף מודל, ולשאול מה הפרט הקודם.';
+  else {
+    list.replaceChildren();
+    for (const item of state.messages) {
+      const row=document.createElement('article'), title=document.createElement('strong'), content=document.createElement('p');
+      row.className=item.role;
+      title.textContent=item.role==='user'?'אתה':models[item.model]+(item.mode==='demo'?' · הדגמה':'');
+      content.textContent=item.text;
+      content.dir='auto';
+      row.append(title,content);
+      list.append(row);
+    }
+  }
+}
+function boundedContext() {
+  const out=[]; let remaining=24000;
+  for (const item of state.messages.slice(-24).reverse()) {
+    if (item.text.length>remaining) break;
+    remaining-=item.text.length; out.unshift({role:item.role,text:item.text});
+  }
+  while (out[0]?.role==='assistant') out.shift();
+  return out;
+}
+function demo(selected,history) {
+  const user=history.filter(m=>m.role==='user');
+  return models[selected]+' · תשובה מדומה, ללא פנייה לספק.\n'+(user.length>1?'ההודעה הקודמת שלך באותו שרשור: ״'+user.at(-2).text.slice(0,500)+'״.':'זו ההודעה הראשונה בשרשור.')+'\nההודעה הנוכחית: ״'+user.at(-1).text.slice(0,500)+'״.';
+}
+function showMode() {
+  $('modeHint').textContent=mode.value==='live'
+    ? 'שליחה לספק הנבחר כוללת חלון מהשיחה, גם הודעות שנכתבו עם מודל אחר. ייתכן חיוב.'
+    : 'מצב הדגמה: תשובות מדומות, ללא שליחה לשום ספק.';
+}
+mode.options[1].disabled=window.location.protocol==='file:';
+model.value=state.model; mode.value='demo'; showMode(); render(); status();
+model.addEventListener('change',()=>{ if(valid(model.value)) { state.model=model.value; persist(); } });
+mode.addEventListener('change',showMode);
+clear.addEventListener('click',()=>{ if(!busy && window.confirm('למחוק את ההודעות שנשמרו בדפדפן הזה?')){state.messages=[];input.value='';persist('השיחה נמחקה.');render();input.focus();} });
+form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(busy) return;
+  draft=input.value.trim();
+  if(!draft||draft.length>textLimit||!valid(model.value)) return;
+  const selected=model.value, selectedMode=mode.value;
+  if(selectedMode==='live' && (window.location.protocol==='file:'||
+    !window.confirm('לשלוח כעת את חלון השיחה לספק '+models[selected]+'?'))) return;
+  const previous=state.messages;
+  state.messages=[...previous,{role:'user',text:draft}].slice(-cap);
+  busy=true; input.value=''; input.disabled=send.disabled=clear.disabled=true; render(); status('ממתין לתשובה…');
+  try {
+    const history=boundedContext();
+    const answer=selectedMode==='demo'?demo(selected,history):await (async()=>{
+      const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:selected,messages:history})});
+      if(!r.ok) throw Error();
+      const json=await r.json();
+      if(typeof json.text!=='string'||!json.text.trim()||json.text.length>textLimit) throw Error();
+      return json.text;
+    })();
+    state.messages=[...state.messages,{role:'assistant',model:selected,mode:selectedMode,text:answer}].slice(-cap);
+    persist();
+  } catch { state.messages=previous; input.value=draft; status('לא התקבלה תשובה. בדוק שהחיבור המקומי מופעל ונסה שוב.'); }
+  finally { busy=false; input.disabled=send.disabled=clear.disabled=false; render(); list.scrollTop=list.scrollHeight; input.focus(); }
+});</script>
+</html>
