@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Daniel OS | לוח בקרה אישי</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<main>
+<header>
+<p class="eyebrow" lang="en" dir="ltr">DANIEL OS / 01</p>
+<h1>לוח בקרה אישי</h1>
+<p class="intro">פרויקטים, משימות, מחקר וסיכומי עבודה במקום אחד.</p>
+</header>
+<div class="toolbar">
+<label for="search">חיפוש ברשומות</label>
+<input id="search" type="search" placeholder="לפי כותרת, סטטוס או תיאור" disabled>
+<p id="status" role="status">טוען את קובץ הנתונים המקומי…</p>
+</div>
+<div id="overview" class="overview" aria-label="פרקי לוח הבקרה"></div>
+<noscript>יש להפעיל JavaScript כדי להציג את לוח הבקרה.</noscript>
+<footer>תצוגה מקומית · מקור הנתונים: <code dir="ltr">data/dashboard.json</code> · ללא חיבורים חיצוניים</footer>
+</main>
+<script type="module" src="dashboard.mjs"></script>
+</body>
+</html>
