@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-wave-language="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>דניאל — לוח</title>
+<style>
+:root{
+  --black:#0b121c;
+  --surface:#101a28;
+  --surface2:#152233;
+  --border:#2a3543;
+  --border2:#395573;
+  --blue:#4a9eff;
+  --blue-dim:rgba(74,158,255,.14);
+  --text:#e9eff7;
+  --muted:#9fb0c3;
+  --nav-w:232px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;height:100dvh}
+body{
+  margin:0;background:var(--black);color:var(--text);
+  font:14px/1.45 Arial,"Segoe UI","Helvetica Neue",sans-serif;
+  display:flex;flex-direction:column;padding-top:84px;overflow:hidden;
+}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #9bcaff;outline-offset:3px}
+.wave-global-header{
+  position:fixed;inset:10px 12px auto;height:64px;z-index:110;
+  display:flex;align-items:center;gap:16px;direction:ltr;
+  padding:0 18px;background:rgba(11,18,28,.97);color:#e9eff7;
+  border:1px solid var(--border);border-radius:16px;
+}
+.wave-global-brand{
+  flex:0 0 auto;color:#e9eff7;text-decoration:none;font-weight:700;
+  letter-spacing:2px;font-size:13px;white-space:nowrap;
+}
+.wave-global-menu{display:flex;align-items:center;gap:4px;flex:1;min-width:0;direction:ltr}
+.wave-global-menu a{
+  display:flex;align-items:center;justify-content:center;height:36px;padding:0 12px;
+  border:1px solid transparent;border-radius:7px;color:#aab9cc;text-decoration:none;
+  font-weight:700;font-size:13px;white-space:nowrap;
+}
+.wave-global-menu a:hover,.wave-global-menu a.active{background:#19304a;border-color:var(--border2);color:#e9eff7}
+.wave-label-en{display:none}
+html[data-wave-language=en] .wave-label-en{display:inline}
+html[data-wave-language=en] .wave-label-he{display:none}
+.ticker-bar,.ticker-items{direction:ltr}
+.wave-global-language{margin-left:auto}
+.wave-global-language,.wave-global-toggle{
+  flex:0 0 40px;width:40px;height:36px;border:1px solid var(--border2);border-radius:7px;
+  background:transparent;color:#e9eff7;font-weight:700;cursor:pointer;
+}
+.wave-global-toggle{display:none;font-size:18px}
+.ticker-bar{
+  height:36px;flex:0 0 36px;display:flex;align-items:center;position:relative;z-index:40;
+  background:rgba(11,18,28,.95);border-bottom:1px solid var(--border);overflow:visible;
+}
+.ticker-items{display:flex;align-items:stretch;min-width:0;overflow:visible}
+.ticker-item{
+  position:relative;display:flex;align-items:center;gap:8px;padding:0 16px;
+  border-inline-end:1px solid var(--border);white-space:nowrap;
+}
+.ticker-sym{color:var(--muted);font-weight:700}
+.ticker-val{font-weight:700;font-family:"Courier New",Courier,monospace}
+.ticker-item .bubble{
+  display:none;position:absolute;top:calc(100% + 6px);inset-inline-start:8px;z-index:50;
+  width:max-content;max-width:240px;margin:0;
+}
+.ticker-item:hover .bubble,.ticker-item:focus-within .bubble{display:block}
+.nav-reopen{
+  display:none;position:fixed;z-index:145;top:96px;inset-inline-start:0;
+  width:28px;height:48px;border:1px solid var(--border2);border-inline-start:0;
+  background:var(--surface);color:var(--text);cursor:pointer;
+}
+body.nav-collapsed .nav-reopen{display:flex;align-items:center;justify-content:center}
+.nav-backdrop{display:none}
+.app-body{display:flex;flex:1;min-height:0}
+.nav-panel{
+  width:var(--nav-w);flex:0 0 var(--nav-w);background:var(--surface);
+  border-inline-end:1px solid var(--border);display:flex;flex-direction:column;
+  transition:width .2s ease,opacity .2s ease;
+}
+.nav-panel.collapsed{width:0;flex-basis:0;opacity:0;overflow:hidden;border:0}
+.nav-header{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:14px 14px 12px;border-bottom:1px solid var(--border);
+}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;min-width:0}
+.nav-logo svg{width:28px;height:16px;flex:0 0 auto}
+.nav-logo-text{font-size:13px;font-weight:800;letter-spacing:1px}
+.nav-toggle-btn{
+  width:28px;height:28px;border:0;border-radius:6px;background:transparent;
+  color:var(--muted);cursor:pointer;font-size:16px;
+}
+.nav-toggle-btn:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.nav-content{flex:1;overflow:auto;padding:6px 0 12px}
+.nav-section-title{font-size:13px;font-weight:700;color:var(--muted);padding:12px 16px 6px}
+html[dir=ltr] .nav-section-title{letter-spacing:.06em;text-transform:uppercase}
+html[dir=rtl] .nav-toggle-btn{transform:scaleX(-1)}
+.nav-item{
+  display:flex;align-items:center;width:100%;text-align:start;gap:8px;
+  padding:8px 16px;border:0;border-inline-end:2px solid transparent;
+  background:transparent;color:var(--muted);cursor:pointer;font-size:14px;font-weight:600;
+}
+.nav-item:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.nav-item.active{background:var(--blue-dim);color:var(--blue);border-inline-end-color:var(--blue)}
+.nav-footer{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--border);
+}
+.user-avatar{
+  width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:#19304a;border:1px solid var(--border2);font-size:13px;font-weight:700;
+}
+.nav-user-name{font-size:14px;font-weight:700;color:#c5d4e4}
+.main{flex:1;min-width:0;overflow:auto;background:var(--black)}
+.page{display:none}
+.page.active{display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:28px 28px 64px}
+.page-header{margin-bottom:18px}
+.page-header h1{margin:0 0 4px;font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.3px}
+.page-header p{margin:0;color:var(--muted);font-size:15px}
+.attention{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.after{margin-top:14px}
+.panel,.column,.detail{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;min-width:0;
+}
+.panel h2,.column h2{
+  margin:0 0 12px;font-size:13px;font-weight:700;color:#c5d4e4;
+}
+html[dir=ltr] .panel h2,html[dir=ltr] .column h2{letter-spacing:.04em;text-transform:uppercase}
+.stack{display:flex;flex-direction:column;gap:10px}
+.card{
+  position:relative;background:var(--surface2);border:1px solid var(--border);
+  border-radius:10px;padding:12px 12px 10px;text-align:start;
+}
+.card h3{margin:0;font-size:15px;font-weight:700;line-height:1.35}
+.bidi{unicode-bidi:isolate}
+html[dir=rtl] .bidi{display:block;width:max-content;max-width:100%;margin-left:auto;margin-right:0;text-align:start}
+.card.stalled{border-color:#8a6a22}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.badge{
+  font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px;
+  background:rgba(74,158,255,.15);color:var(--blue);
+}
+.slug,button.slug{color:var(--blue);font-weight:700}
+button.slug{border:0;background:transparent;padding:0;cursor:pointer}
+.bubble{
+  display:none;margin-top:10px;background:#19304a;border:1px solid var(--border2);
+  border-radius:8px;padding:10px 12px;color:#e9eff7;
+}
+.bubble-k{display:block;font-weight:700;margin-bottom:4px}
+.card:hover .bubble,.card:focus-within .bubble,.card.is-open .bubble{display:block}
+.action{display:flex;flex-direction:column;gap:4px}
+.action .next{color:#d5e2f0}
+.empty{margin:0;color:var(--muted);font-size:14px}
+.board{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;padding-bottom:8px}
+.column{flex:1 0 220px;min-height:160px}
+.project-layout{display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr);gap:14px;align-items:start}
+.plist{display:flex;flex-direction:column;gap:4px}
+.plist button{
+  width:100%;text-align:start;background:transparent;border:1px solid transparent;border-radius:8px;
+  padding:8px 10px;cursor:pointer;color:var(--muted);font-weight:700;
+}
+.plist button.active,.plist button:hover{background:var(--blue-dim);color:var(--text);border-color:var(--border)}
+.plist button.active{color:var(--blue)}
+.detail h2{margin:0;font-size:22px;line-height:1.3}
+.scope{margin:6px 0 0;color:#d5e2f0}
+.badge-row{margin-top:10px}
+.field{margin-top:16px}
+.field h3{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--muted)}
+.prose{font-size:15px}
+.field ul{margin:0;padding-inline-start:1.2em}
+.field li+li{margin-top:4px}
+@media(max-width:980px){
+  body{padding-top:74px}
+  .wave-global-header{inset:6px 8px auto;height:54px;padding:0 12px;border-radius:12px}
+  .wave-global-menu{display:none!important}
+  .wave-global-toggle{display:block}
+  .attention,.project-layout{grid-template-columns:1fr}
+  .wrap{padding:18px 14px 48px}
+  .nav-panel{
+    position:fixed;z-index:140;top:72px;bottom:0;inset-inline-start:0;width:min(86vw,320px);
+    flex:none;background:#101a28;box-shadow:0 0 40px rgba(0,0,0,.45);
+  }
+  .nav-panel.collapsed{width:min(86vw,320px);flex:none;opacity:0;pointer-events:none}
+  html[dir=ltr] .nav-panel.collapsed{transform:translateX(-104%)}
+  html[dir=rtl] .nav-panel.collapsed{transform:translateX(104%)}
+  .nav-backdrop.visible{display:block;position:fixed;inset:72px 0 0 0;z-index:130;background:rgba(0,0,0,.46)}
+  .ticker-bar{overflow-x:auto}
+  .ticker-item .bubble{display:none!important}
+  .nav-reopen{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="wave-terminal-shell">
+<header id="hd" class="wave-global-header">
+  <a class="wave-global-brand" href="dashboard.html"><bdi>DANIEL OS</bdi></a>
+  <nav id="wave-global-menu" class="wave-global-menu" aria-label="Main">
+    <a href="#today" data-nav-page="today" onclick="navigate('today');return false;"><span data-i18n="nav.today">היום</span></a>
+    <a href="#board" data-nav-page="board" onclick="navigate('board');return false;"><span data-i18n="nav.board">לוח</span></a>
+    <a href="#projects" data-nav-page="projects" onclick="navigate('projects');return false;"><span data-i18n="nav.projects">פרויקטים</span></a>
+  </nav>
+  <button class="wave-global-language" type="button" onclick="toggleLang()" aria-label="English">
+    <span class="wave-label-he">EN</span><span class="wave-label-en">עב</span>
+  </button>
+  <button class="wave-global-toggle" type="button" data-nav-toggle aria-controls="navPanel" aria-expanded="true" onclick="toggleNav()" data-i18n-aria="nav.menu">☰</button>
+</header>
+
+<div class="ticker-bar">
+  <div class="ticker-items">
+    <div class="ticker-item" id="tick-projects" tabindex="0">
+      <span class="ticker-sym"><bdi>PROJ</bdi></span>
+      <span class="ticker-val"><bdi id="count-projects">0</bdi></span>
+      <span class="bubble" data-i18n="ticker.projects">פרויקטים פעילים</span>
+    </div>
+    <div class="ticker-item" id="tick-open" tabindex="0">
+      <span class="ticker-sym"><bdi>OPEN</bdi></span>
+      <span class="ticker-val"><bdi id="count-open">0</bdi></span>
+      <span class="bubble" data-i18n="ticker.open">משימות פתוחות</span>
+    </div>
+    <div class="ticker-item" id="tick-high" tabindex="0">
+      <span class="ticker-sym"><bdi>HIGH</bdi></span>
+      <span class="ticker-val"><bdi id="count-high">0</bdi></span>
+      <span class="bubble" data-i18n="ticker.high">עדיפות גבוהה</span>
+    </div>
+    <div class="ticker-item" id="tick-stalled" tabindex="0">
+      <span class="ticker-sym"><bdi>STALL</bdi></span>
+      <span class="ticker-val"><bdi id="count-stalled">0</bdi></span>
+      <span class="bubble" data-i18n="ticker.stalled">פרויקטים תקועים</span>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="nav-reopen" id="navReopen" data-nav-toggle onclick="toggleNav()" aria-label="פתיחת תפריט">›</button>
+<div class="nav-backdrop" id="navBackdrop" onclick="toggleNav()"></div>
+
+<div class="app-body">
+  <nav class="nav-panel" id="navPanel" aria-label="Dashboard">
+    <div class="nav-header">
+      <a class="nav-logo" href="#today" onclick="navigate('today');return false;">
+        <svg viewBox="0 0 80 30" fill="none" aria-hidden="true">
+          <path d="M0 20 C10 10,20 10,30 20 C40 30,50 30,60 20 C70 10,80 10,90 20" stroke="#4a9eff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="nav-logo-text"><bdi>DANIEL</bdi></span>
+      </a>
+      <button type="button" class="nav-toggle-btn" data-nav-toggle aria-controls="navPanel" aria-expanded="true" onclick="toggleNav()" data-i18n-aria="nav.close">‹</button>
+    </div>
+    <div class="nav-content">
+      <div class="nav-section">
+        <div class="nav-section-title" data-i18n="nav.views">תצוגות</div>
+        <button type="button" class="nav-item active" data-nav-page="today" onclick="navigate('today')"><span data-i18n="nav.today">היום</span></button>
+        <button type="button" class="nav-item" data-nav-page="board" onclick="navigate('board')"><span data-i18n="nav.board">לוח</span></button>
+        <button type="button" class="nav-item" data-nav-page="projects" onclick="navigate('projects')"><span data-i18n="nav.projects">פרויקטים</span></button>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title" data-i18n="nav.work">עבודה</div>
+        <div id="nav-projects"></div>
+      </div>
+    </div>
+    <div class="nav-footer">
+      <span class="user-avatar" aria-hidden="true">ד</span>
+      <span class="nav-user-name" data-i18n="footer.user">דניאל</span>
+    </div>
+  </nav>
+
+  <main class="main" id="main">
+    <section class="page active" id="page-today">
+      <div class="wrap">
+        <header class="page-header">
+          <h1 data-i18n="today.title">היום</h1>
+          <p data-i18n="today.lead">מה דורש תשומת לב</p>
+        </header>
+        <div id="today-root"></div>
+      </div>
+    </section>
+    <section class="page" id="page-board" hidden>
+      <div class="wrap">
+        <header class="page-header">
+          <h1 data-i18n="board.title">לוח משימות</h1>
+          <p data-i18n="board.lead">משימות לפי סטטוס</p>
+        </header>
+        <div id="board-root"></div>
+      </div>
+    </section>
+    <section class="page" id="page-projects" hidden>
+      <div class="wrap">
+        <header class="page-header">
+          <h1 data-i18n="projects.title">פרויקטים</h1>
+          <p data-i18n="projects.lead">שלב, איפה עצרנו, ומה הלאה</p>
+        </header>
+        <div id="project-root"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<noscript><p style="padding:24px">JavaScript is required. / נדרש JavaScript.</p></noscript>
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var I18N = {
+    he: {
+      'doc.title': 'דניאל — לוח',
+      'nav.menu': 'תפריט',
+      'nav.close': 'סגירת תפריט',
+      'nav.open': 'פתיחת תפריט',
+      'nav.today': 'היום',
+      'nav.board': 'לוח',
+      'nav.projects': 'פרויקטים',
+      'nav.views': 'תצוגות',
+      'nav.work': 'עבודה',
+      'today.title': 'היום',
+      'today.lead': 'מה דורש תשומת לב',
+      'today.priority': 'עדיפות עליונה',
+      'today.stalled': 'פרויקטים תקועים',
+      'today.next': 'הצעדים הבאים',
+      'today.noneStalled': 'אין פרויקטים תקועים',
+      'today.noneTasks': 'אין משימות פתוחות',
+      'board.title': 'לוח משימות',
+      'board.lead': 'משימות לפי סטטוס',
+      'projects.title': 'פרויקטים',
+      'projects.lead': 'שלב, איפה עצרנו, ומה הלאה',
+      'field.stage': 'שלב',
+      'field.left': 'איפה עצרנו',
+      'field.nextStages': 'השלבים הבאים',
+      'field.research': 'סטטוס מחקר',
+      'field.focus': 'מוקד מחקר',
+      'field.tasks': 'משימות',
+      'field.decisions': 'החלטות',
+      'status.open': 'פתוחה',
+      'status.inProgress': 'בתהליך',
+      'status.blocked': 'חסומה',
+      'status.done': 'הושלמה',
+      'stage.notStarted': 'טרם התחיל',
+      'stage.active': 'פעיל',
+      'stage.stalled': 'תקוע',
+      'phrase.notSet': 'לא הוגדר',
+      'phrase.noSession': 'עדיין אין שיחה מתועדת',
+      'phrase.noFindings': 'אין ממצאים',
+      'priority.high': 'גבוהה',
+      'priority.medium': 'בינונית',
+      'priority.low': 'נמוכה',
+      'ticker.projects': 'פרויקטים פעילים',
+      'ticker.open': 'משימות פתוחות',
+      'ticker.high': 'עדיפות גבוהה',
+      'ticker.stalled': 'פרויקטים תקועים',
+      'empty.column': 'אין משימות',
+      'bubble.next': 'הצעד הבא',
+      'footer.user': 'דניאל',
+      'error.data': 'חסר data.js. הריצו python3 scripts/build.py'
+    },
+    en: {
+      'doc.title': 'Daniel OS',
+      'nav.menu': 'Menu',
+      'nav.close': 'Close menu',
+      'nav.open': 'Open menu',
+      'nav.today': 'Today',
+      'nav.board': 'Board',
+      'nav.projects': 'Projects',
+      'nav.views': 'Views',
+      'nav.work': 'Work',
+      'today.title': 'Today',
+      'today.lead': 'What needs attention',
+      'today.priority': 'Top priority',
+      'today.stalled': 'Stalled projects',
+      'today.next': 'Next actions',
+      'today.noneStalled': 'No stalled projects',
+      'today.noneTasks': 'No open tasks',
+      'board.title': 'Board',
+      'board.lead': 'Tasks by status',
+      'projects.title': 'Projects',
+      'projects.lead': 'Stage, where we left off, and what is next',
+      'field.stage': 'Stage',
+      'field.left': 'Where we left off',
+      'field.nextStages': 'Next stages',
+      'field.research': 'Research status',
+      'field.focus': 'Research focus',
+      'field.tasks': 'Tasks',
+      'field.decisions': 'Decisions',
+      'status.open': 'Open',
+      'status.inProgress': 'In progress',
+      'status.blocked': 'Blocked',
+      'status.done': 'Done',
+      'stage.notStarted': 'Not started',
+      'stage.active': 'Active',
+      'stage.stalled': 'Stalled',
+      'phrase.notSet': 'Not set',
+      'phrase.noSession': 'No session logged yet',
+      'phrase.noFindings': 'No findings logged yet',
+      'priority.high': 'High',
+      'priority.medium': 'Medium',
+      'priority.low': 'Low',
+      'ticker.projects': 'Active projects',
+      'ticker.open': 'Open tasks',
+      'ticker.high': 'High priority',
+      'ticker.stalled': 'Stalled projects',
+      'empty.column': 'No tasks',
+      'bubble.next': 'Next',
+      'footer.user': 'Daniel',
+      'error.data': 'data.js is missing. Run python3 scripts/build.py'
+    }
+  };
+  var PHRASES = {
+    'not started': 'stage.notStarted',
+    'active': 'stage.active',
+    'stalled': 'stage.stalled',
+    'Not set.': 'phrase.notSet',
+    'Not set': 'phrase.notSet',
+    'No session logged yet.': 'phrase.noSession',
+    'No findings logged yet.': 'phrase.noFindings',
+    'high': 'priority.high',
+    'medium': 'priority.medium',
+    'low': 'priority.low',
+    'open': 'status.open',
+    'in_progress': 'status.inProgress',
+    'blocked': 'status.blocked',
+    'done': 'status.done'
+  };
+  var COLUMNS = ['open', 'in_progress', 'blocked', 'done'];
+  var RANK = {high: 0, medium: 1, low: 2};
+  var lang = 'he';
+  var DATA = null;
+  var state = {page: 'today', project: ''};
+
+  function t(key) {
+    var pack = I18N[lang] || I18N.he;
+    return Object.prototype.hasOwnProperty.call(pack, key) ? pack[key] : key;
+  }
+  function esc(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function phrase(value) {
+    var key = PHRASES[value];
+    return key ? t(key) : String(value == null ? '' : value);
+  }
+  function isMobile() {
+    return window.matchMedia('(max-width: 980px)').matches;
+  }
+  function isStalled(project) {
+    return project.attention === 'stalled' || project.status === 'stalled' || project.stage === 'stalled';
+  }
+  function byPriority(a, b) {
+    return (RANK[a.priority] == null ? 9 : RANK[a.priority]) - (RANK[b.priority] == null ? 9 : RANK[b.priority]);
+  }
+  function openTasks() {
+    return DATA.tasks.filter(function (task) { return task.status !== 'done'; }).slice().sort(byPriority);
+  }
+  function tasksFor(project) {
+    var seen = {};
+    var list = [];
+    (project.tasks || []).concat(DATA.tasks.filter(function (task) { return task.project === project.slug; }))
+      .forEach(function (task) {
+        if (seen[task.id]) return;
+        seen[task.id] = true;
+        list.push(task);
+      });
+    return list.sort(byPriority);
+  }
+  function projectBySlug(slug) {
+    for (var i = 0; i < DATA.projects.length; i++) {
+      if (DATA.projects[i].slug === slug) return DATA.projects[i];
+    }
+    return null;
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = lang === 'he' ? 'he' : 'en';
+    document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+    document.documentElement.setAttribute('data-wave-language', lang);
+    document.title = t('doc.title');
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
+    var langBtn = document.querySelector('.wave-global-language');
+    if (langBtn) langBtn.setAttribute('aria-label', lang === 'he' ? 'English' : 'עברית');
+    render();
+  }
+  function toggleLang() {
+    lang = lang === 'he' ? 'en' : 'he';
+    try { localStorage.setItem('daniel_os_lang', lang); } catch (e) {}
+    applyI18n();
+  }
+
+  function setNav(open) {
+    var panel = document.getElementById('navPanel');
+    panel.classList.toggle('collapsed', !open);
+    document.body.classList.toggle('nav-collapsed', !open);
+    document.querySelectorAll('[data-nav-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.getElementById('navBackdrop').classList.toggle('visible', !!(open && isMobile()));
+  }
+  function toggleNav() {
+    setNav(document.getElementById('navPanel').classList.contains('collapsed'));
+  }
+  function navigate(page, slug) {
+    if (page !== 'today' && page !== 'board' && page !== 'projects') page = 'today';
+    state.page = page;
+    if (slug && projectBySlug(slug)) state.project = slug;
+    if (page === 'projects' && !state.project && DATA && DATA.projects[0]) state.project = DATA.projects[0].slug;
+    var hash = page;
+    if (page === 'projects' && state.project) hash += '/' + state.project;
+    if (location.hash !== '#' + hash) history.replaceState(null, '', '#' + hash);
+    showPage();
+    markNav();
+    if (page === 'projects') renderProjects();
+    if (isMobile()) setNav(false);
+  }
+  function showPage() {
+    ['today', 'board', 'projects'].forEach(function (page) {
+      var el = document.getElementById('page-' + page);
+      var on = page === state.page;
+      el.classList.toggle('active', on);
+      if (on) el.removeAttribute('hidden');
+      else el.setAttribute('hidden', '');
+    });
+  }
+  function markNav() {
+    document.querySelectorAll('[data-nav-page]').forEach(function (el) {
+      var project = el.getAttribute('data-project');
+      var on = project
+        ? state.page === 'projects' && project === state.project
+        : el.getAttribute('data-nav-page') === state.page;
+      el.classList.toggle('active', on);
+      if (on && !project) el.setAttribute('aria-current', 'page');
+      else el.removeAttribute('aria-current');
+    });
+  }
+
+  function decisionCard(item) {
+    var why = item.why
+      ? '<div class="bubble"><div class="bidi" dir="auto">' + esc(item.why) + '</div></div>'
+      : '';
+    return '<article class="card" tabindex="0"><div class="meta"><bdi>' + esc(item.date) + '</bdi></div><h3 class="bidi" dir="auto">' + esc(item.decision) + '</h3>' + why + '</article>';
+  }
+  function taskCard(task) {
+    var slug = '';
+    if (task.project && projectBySlug(task.project)) {
+      slug = '<button type="button" class="slug" onclick="navigate(\'projects\',\'' + esc(task.project) + '\')"><bdi>' + esc(task.project) + '</bdi></button>';
+    } else if (task.project) {
+      slug = '<bdi class="slug">' + esc(task.project) + '</bdi>';
+    }
+    var bubble = task.next
+      ? '<div class="bubble"><span class="bubble-k">' + esc(t('bubble.next')) + '</span><div class="bidi" dir="auto">' + esc(task.next) + '</div></div>'
+      : '';
+    return '<article class="card" tabindex="0"><h3 class="bidi" dir="auto">' + esc(task.title) + '</h3><div class="meta"><span class="badge">' + esc(phrase(task.priority)) + '</span>' + slug + '</div>' + bubble + '</article>';
+  }
+  function panel(titleKey, inner) {
+    return '<section class="panel"><h2>' + esc(t(titleKey)) + '</h2>' + inner + '</section>';
+  }
+
+  function renderTicker() {
+    var open = DATA.tasks.filter(function (task) { return task.status === 'open'; }).length;
+    var high = DATA.tasks.filter(function (task) { return task.priority === 'high' && task.status !== 'done'; }).length;
+    var stalled = DATA.projects.filter(isStalled).length;
+    var counts = {
+      projects: DATA.projects.length,
+      open: open,
+      high: high,
+      stalled: stalled
+    };
+    Object.keys(counts).forEach(function (key) {
+      document.getElementById('count-' + key).textContent = String(counts[key]);
+      var item = document.getElementById('tick-' + key);
+      var sym = item.querySelector('.ticker-sym bdi').textContent;
+      item.setAttribute('aria-label', sym + ' ' + counts[key] + ' ' + t('ticker.' + key));
+    });
+  }
+  function renderNavProjects() {
+    document.getElementById('nav-projects').innerHTML = DATA.projects.map(function (project) {
+      return '<button type="button" class="nav-item" data-nav-page="projects" data-project="' + esc(project.slug) + '" onclick="navigate(\'projects\',\'' + esc(project.slug) + '\')"><span dir="auto">' + esc(project.name) + '</span></button>';
+    }).join('');
+  }
+  function renderToday() {
+    var tasks = openTasks();
+    var topRank = tasks.length ? (RANK[tasks[0].priority] == null ? 9 : RANK[tasks[0].priority]) : 9;
+    var top = tasks.filter(function (task) {
+      var rank = RANK[task.priority] == null ? 9 : RANK[task.priority];
+      return rank === topRank;
+    });
+    var stalled = DATA.projects.filter(isStalled);
+    var priorityHtml = top.length
+      ? '<div class="stack">' + top.map(taskCard).join('') + '</div>'
+      : '<p class="empty">' + esc(t('today.noneTasks')) + '</p>';
+    var stalledHtml = stalled.length
+      ? '<div class="stack">' + stalled.map(function (project) {
+          return '<article class="card stalled" tabindex="0"><h3 class="bidi" dir="auto">' + esc(project.name) + '</h3><div class="meta"><span class="badge">' + esc(phrase(project.stage || project.attention)) + '</span></div><div class="bubble"><div class="bidi" dir="auto">' + esc(phrase(project.leftOff)) + '</div></div></article>';
+        }).join('') + '</div>'
+      : '<p class="empty">' + esc(t('today.noneStalled')) + '</p>';
+    var decisionHtml = '';
+    if (DATA.decisions.length) {
+      decisionHtml = '<section class="panel after"><h2>' + esc(t('field.decisions')) + '</h2><div class="stack">' +
+        DATA.decisions.map(decisionCard).join('') + '</div></section>';
+    }
+    var nextHtml = tasks.length
+      ? '<div class="stack">' + tasks.map(function (task) {
+          return '<article class="card"><div class="action"><strong class="bidi" dir="auto">' + esc(task.title) + '</strong><span class="next bidi" dir="auto">' + esc(task.next || phrase('Not set.')) + '</span></div></article>';
+        }).join('') + '</div>'
+      : '<p class="empty">' + esc(t('today.noneTasks')) + '</p>';
+    document.getElementById('today-root').innerHTML = '<div class="attention">' +
+      panel('today.priority', priorityHtml) +
+      panel('today.stalled', stalledHtml) +
+      panel('today.next', nextHtml) +
+      '</div>' + decisionHtml;
+  }
+  function renderBoard() {
+    var html = '<div class="board">' + COLUMNS.map(function (status) {
+      var items = DATA.tasks.filter(function (task) { return task.status === status; }).sort(byPriority);
+      var body = items.length
+        ? '<div class="stack">' + items.map(taskCard).join('') + '</div>'
+        : '<p class="empty">' + esc(t('empty.column')) + '</p>';
+      return '<section class="column"><h2>' + esc(phrase(status)) + '</h2>' + body + '</section>';
+    }).join('') + '</div>';
+    document.getElementById('board-root').innerHTML = html;
+  }
+  function prose(value) {
+    return '<div class="prose bidi" dir="auto">' + esc(phrase(value)) + '</div>';
+  }
+  function renderProjects() {
+    if (!state.project && DATA.projects[0]) state.project = DATA.projects[0].slug;
+    var current = projectBySlug(state.project) || DATA.projects[0];
+    if (!current) {
+      document.getElementById('project-root').innerHTML = '';
+      return;
+    }
+    var list = '<div class="plist">' + DATA.projects.map(function (project) {
+      var cls = project.slug === current.slug ? ' class="active"' : '';
+      return '<button type="button"' + cls + ' onclick="navigate(\'projects\',\'' + esc(project.slug) + '\')"><span dir="auto">' + esc(project.name) + '</span></button>';
+    }).join('') + '</div>';
+    var scope = '';
+    var scopeKey = (current.scope || '').replace(/\.$/, '').trim().toLowerCase();
+    if (scopeKey && scopeKey !== current.name.trim().toLowerCase()) {
+      scope = '<p class="scope bidi" dir="auto">' + esc(current.scope) + '</p>';
+    }
+    var stages = current.nextStages || [];
+    var stageHtml = (!stages.length || (stages.length === 1 && PHRASES[stages[0]]))
+      ? prose(stages[0] || 'Not set.')
+      : '<ul>' + stages.map(function (item) { return '<li class="bidi" dir="auto">' + esc(phrase(item)) + '</li>'; }).join('') + '</ul>';
+    var focus = '';
+    if (current.researchFocus && !PHRASES[current.researchFocus] && (current.scope || '').indexOf(current.researchFocus) === -1) {
+      focus = '<div class="field"><h3>' + esc(t('field.focus')) + '</h3>' + prose(current.researchFocus) + '</div>';
+    }
+    var related = tasksFor(current).filter(function (task) { return task.status !== 'done'; });
+    var decisionHtml = (current.decisions || []).length
+      ? '<div class="field"><h3>' + esc(t('field.decisions')) + '</h3><div class="stack">' + current.decisions.map(decisionCard).join('') + '</div></div>'
+      : '';
+    var taskHtml = related.length
+      ? '<div class="field"><h3>' + esc(t('field.tasks')) + '</h3><div class="stack">' + related.map(taskCard).join('') + '</div></div>'
+      : '';
+    var detail = '<article class="detail"><h2 class="bidi" dir="auto">' + esc(current.name) + '</h2>' + scope +
+      '<div class="badge-row"><span class="badge">' + esc(phrase(current.status)) + '</span></div>' +
+      '<div class="field"><h3>' + esc(t('field.stage')) + '</h3>' + prose(current.stage) + '</div>' +
+      '<div class="field"><h3>' + esc(t('field.left')) + '</h3>' + prose(current.leftOff) + '</div>' +
+      '<div class="field"><h3>' + esc(t('field.nextStages')) + '</h3>' + stageHtml + '</div>' +
+      '<div class="field"><h3>' + esc(t('field.research')) + '</h3>' + prose(current.researchStatus) + '</div>' +
+      focus + taskHtml + decisionHtml + '</article>';
+    document.getElementById('project-root').innerHTML = '<div class="project-layout">' + list + detail + '</div>';
+  }
+  function render() {
+    if (!DATA) {
+      document.getElementById('main').textContent = t('error.data');
+      return;
+    }
+    renderTicker();
+    renderNavProjects();
+    renderToday();
+    renderBoard();
+    renderProjects();
+    showPage();
+    markNav();
+  }
+  function readHash() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    var bits = raw.split('/');
+    var page = bits[0];
+    if (page !== 'today' && page !== 'board' && page !== 'projects') page = 'today';
+    return {page: page, slug: bits[1] ? decodeURIComponent(bits[1]) : ''};
+  }
+
+  document.getElementById('main').addEventListener('click', function (event) {
+    var card = event.target.closest ? event.target.closest('.card') : null;
+    if (!card || event.target.closest('button')) return;
+    card.classList.toggle('is-open');
+  });
+  window.navigate = navigate;
+  window.toggleNav = toggleNav;
+  window.toggleLang = toggleLang;
+
+  lang = 'he';
+  try {
+    var saved = localStorage.getItem('daniel_os_lang');
+    if (saved === 'en' || saved === 'he') lang = saved;
+  } catch (e) {}
+  DATA = window.DANIEL_OS || null;
+  if (DATA && DATA.projects && DATA.projects[0]) state.project = DATA.projects[0].slug;
+  var route = readHash();
+  state.page = route.page;
+  if (route.slug && DATA && projectBySlug(route.slug)) state.project = route.slug;
+  applyI18n();
+  setNav(!isMobile());
+  window.addEventListener('hashchange', function () {
+    var next = readHash();
+    state.page = next.page;
+    if (next.slug && projectBySlug(next.slug)) state.project = next.slug;
+    showPage();
+    markNav();
+    renderProjects();
+  });
+})();
+</script>
+</body>
+</html>
