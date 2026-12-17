@@ -7,10 +7,10 @@
 <title>דניאל — לוח</title>
 <style>
 :root{
-  --black:#0b121c;
-  --surface:#101a28;
-  --surface2:#152233;
-  --border:#2a3543;
+  --black:#0a0f1c;
+  --surface:#0f172a;
+  --surface2:#121a2e;
+  --border:#243044;
   --border2:#395573;
   --blue:#4a9eff;
   --blue-dim:rgba(74,158,255,.14);
@@ -30,7 +30,7 @@ button,input{font:inherit;color:inherit}
 .wave-global-header{
   position:fixed;inset:10px 12px auto;height:64px;z-index:110;
   display:flex;align-items:center;gap:16px;direction:ltr;
-  padding:0 18px;background:rgba(11,18,28,.97);color:#e9eff7;
+  padding:0 18px;background:rgba(10,15,28,.97);color:#e9eff7;
   border:1px solid var(--border);border-radius:16px;
 }
 .wave-global-brand{
@@ -56,7 +56,7 @@ html[data-wave-language=en] .wave-label-he{display:none}
 .wave-global-toggle{display:none;font-size:18px}
 .ticker-bar{
   height:36px;flex:0 0 36px;display:flex;align-items:center;position:relative;z-index:40;
-  background:rgba(11,18,28,.95);border-bottom:1px solid var(--border);overflow:visible;
+  background:rgba(10,15,28,.95);border-bottom:1px solid var(--border);overflow:visible;
 }
 .ticker-items{display:flex;align-items:stretch;min-width:0;overflow:visible}
 .ticker-item{
@@ -64,7 +64,7 @@ html[data-wave-language=en] .wave-label-he{display:none}
   border-inline-end:1px solid var(--border);white-space:nowrap;
 }
 .ticker-sym{color:var(--muted);font-weight:700}
-.ticker-val{font-weight:700;font-family:"Courier New",Courier,monospace}
+.ticker-val{font-weight:700;font-family:"Courier New",Courier,monospace;font-variant-numeric:tabular-nums}
 .ticker-item .bubble{
   display:none;position:absolute;top:calc(100% + 6px);inset-inline-start:8px;z-index:50;
   width:max-content;max-width:240px;margin:0;
@@ -174,16 +174,88 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
 .prose{font-size:15px}
 .field ul{margin:0;padding-inline-start:1.2em}
 .field li+li{margin-top:4px}
+.num{font-family:"Courier New",Courier,ui-monospace,monospace;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;white-space:nowrap}
+.wrap-home{max-width:1240px}
+.cockpit{display:flex;flex-direction:column;gap:12px}
+.cockpit-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;align-items:start}
+.cockpit-row.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.heat-quads{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad{background:#0a0f1c;border:1px solid var(--border);border-radius:8px;padding:6px}
+.quad-k{font-size:13px;font-weight:700;color:#c5d4e4;padding:2px 4px 6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.tiles.tiles-3{grid-template-columns:1fr 1fr 1fr}
+.heat-tile{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:2px;
+  min-height:74px;padding:8px;border-radius:2px;direction:ltr;text-align:left;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);cursor:default;
+}
+.heat-tile:hover,.heat-tile:focus{z-index:4}
+.heat-sym{font-size:13px;font-weight:800;letter-spacing:.03em}
+.heat-px{font-size:15px;font-weight:700}
+.heat-chg{font-size:13px;font-weight:700}
+.tiles-3 .heat-px{font-size:13px}
+.heat-tip{
+  display:none;position:absolute;z-index:6;inset-inline-start:0;top:calc(100% + 4px);
+  min-width:168px;max-width:240px;background:#19304a;border:1px solid var(--border2);
+  border-radius:8px;padding:8px 10px;color:#e9eff7;text-align:start;
+}
+.heat-tile:hover .heat-tip,.heat-tile:focus .heat-tip,.heat-tile:focus-within .heat-tip{display:block}
+.heat-tip .src{display:block;margin-top:2px;color:#d5e2f0}
+.pipe{
+  display:block;width:100%;text-align:start;cursor:pointer;color:inherit;
+  background:#0a0f1c;border:1px solid var(--border);border-radius:8px;padding:8px 10px;
+}
+.pipe + .pipe{margin-top:8px}
+.pipe:hover{border-color:var(--border2);background:#111a2e}
+.pipe-hot{border-color:#8a6a22}
+.pipe-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pipe-name{font-weight:700;font-size:14px;min-width:0}
+.pipe-sub{display:flex;align-items:center;gap:8px;margin-top:6px}
+.meter{display:flex;gap:3px;width:72px;flex:0 0 auto}
+.meter i{flex:1;height:6px;background:#1e293b;border-radius:1px}
+.meter i.on{background:#4a9eff}
+.meter.warn i.on{background:#c8962e}
+.meter-k{font-size:13px;font-weight:700;color:#d5e2f0}
+.attn{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;color:#f2d48a;font-weight:700;font-size:13px}
+.attn-mark{
+  display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
+  border-radius:4px;background:#8a6a22;color:#fff;font-weight:800;
+}
+.pipe-task{margin-top:4px;font-weight:700}
+.pipe-next{color:#d5e2f0;margin-top:2px}
+.inbox-note{margin:0 0 8px;color:#f2d48a}
+.inbox-empty{border:1px dashed var(--border2);border-radius:8px;padding:14px;background:#0a0f1c}
+.inbox-empty p{margin:0;color:#d5e2f0}
+.load-local{
+  margin-top:10px;background:transparent;border:1px solid var(--border2);border-radius:7px;
+  padding:6px 10px;font-weight:700;cursor:pointer;color:var(--text);
+}
+.load-local:hover{background:#19304a}
+.inbox-col.dragover{outline:1px dashed var(--blue);outline-offset:-6px}
+.mail{background:#0a0f1c;border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+.mail + .mail{margin-top:8px}
+.mail{text-align:start}
+.mail-top{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap}
+html[dir=rtl] .mail-top>.bidi,html[dir=rtl] .pipe-head>.bidi{display:inline;width:auto;max-width:none;margin:0}
+html[dir=rtl] .pipe-task.bidi,html[dir=rtl] .pipe-next.bidi,html[dir=rtl] .mail-sub.bidi,html[dir=rtl] .mail-sum.bidi,html[dir=rtl] .mail-pub.bidi,html[dir=rtl] .letter-takes li.bidi{width:auto;margin-left:0;margin-right:0;text-align:right}
+.mail-pub{color:var(--muted);font-weight:700;font-size:13px}
+.mail-sub{font-weight:700;margin-top:4px}
+.mail-sum{color:#d5e2f0;margin-top:4px}
+.letter-takes{margin:6px 0 0;padding-inline-start:1.15em}
+.letter-takes li+li{margin-top:3px}
+.badge.age,.badge.urg-low{background:rgba(159,176,195,.12);color:#d5e2f0}
+.badge.urg-high{background:rgba(200,150,46,.2);color:#f2d48a}
+.badge.urg-medium{background:rgba(74,158,255,.15);color:var(--blue)}
 @media(max-width:980px){
   body{padding-top:74px}
   .wave-global-header{inset:6px 8px auto;height:54px;padding:0 12px;border-radius:12px}
   .wave-global-menu{display:none!important}
   .wave-global-toggle{display:block}
-  .attention,.project-layout{grid-template-columns:1fr}
+  .attention,.project-layout,.cockpit-row,.cockpit-row.split{grid-template-columns:1fr}
   .wrap{padding:18px 14px 48px}
   .nav-panel{
     position:fixed;z-index:140;top:72px;bottom:0;inset-inline-start:0;width:min(86vw,320px);
-    flex:none;background:#101a28;box-shadow:0 0 40px rgba(0,0,0,.45);
+    flex:none;background:var(--surface);box-shadow:0 0 40px rgba(0,0,0,.45);
   }
   .nav-panel.collapsed{width:min(86vw,320px);flex:none;opacity:0;pointer-events:none}
   html[dir=ltr] .nav-panel.collapsed{transform:translateX(-104%)}
@@ -193,6 +265,9 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
   .ticker-item .bubble{display:none!important}
   .nav-reopen{display:none!important}
 }
+@media(max-width:720px){
+  .heat-quads{grid-template-columns:1fr}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -200,6 +275,7 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
 <header id="hd" class="wave-global-header">
   <a class="wave-global-brand" href="dashboard.html"><bdi>DANIEL OS</bdi></a>
   <nav id="wave-global-menu" class="wave-global-menu" aria-label="Main">
+    <a href="#home" data-nav-page="home" onclick="navigate('home');return false;"><span data-i18n="nav.home">הבית</span></a>
     <a href="#today" data-nav-page="today" onclick="navigate('today');return false;"><span data-i18n="nav.today">היום</span></a>
     <a href="#board" data-nav-page="board" onclick="navigate('board');return false;"><span data-i18n="nav.board">לוח</span></a>
     <a href="#projects" data-nav-page="projects" onclick="navigate('projects');return false;"><span data-i18n="nav.projects">פרויקטים</span></a>
@@ -241,7 +317,7 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
 <div class="app-body">
   <nav class="nav-panel" id="navPanel" aria-label="Dashboard">
     <div class="nav-header">
-      <a class="nav-logo" href="#today" onclick="navigate('today');return false;">
+      <a class="nav-logo" href="#home" onclick="navigate('home');return false;">
         <svg viewBox="0 0 80 30" fill="none" aria-hidden="true">
           <path d="M0 20 C10 10,20 10,30 20 C40 30,50 30,60 20 C70 10,80 10,90 20" stroke="#4a9eff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
         </svg>
@@ -252,7 +328,8 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
     <div class="nav-content">
       <div class="nav-section">
         <div class="nav-section-title" data-i18n="nav.views">תצוגות</div>
-        <button type="button" class="nav-item active" data-nav-page="today" onclick="navigate('today')"><span data-i18n="nav.today">היום</span></button>
+        <button type="button" class="nav-item active" data-nav-page="home" onclick="navigate('home')"><span data-i18n="nav.home">הבית</span></button>
+        <button type="button" class="nav-item" data-nav-page="today" onclick="navigate('today')"><span data-i18n="nav.today">היום</span></button>
         <button type="button" class="nav-item" data-nav-page="board" onclick="navigate('board')"><span data-i18n="nav.board">לוח</span></button>
         <button type="button" class="nav-item" data-nav-page="projects" onclick="navigate('projects')"><span data-i18n="nav.projects">פרויקטים</span></button>
       </div>
@@ -268,7 +345,17 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
   </nav>
 
   <main class="main" id="main">
-    <section class="page active" id="page-today">
+    <section class="page active" id="page-home">
+      <div class="wrap wrap-home">
+        <header class="page-header">
+          <h1 data-i18n="home.title">הבית</h1>
+          <p data-i18n="home.lead">קוקפיט קוואנט</p>
+        </header>
+        <div id="home-root"></div>
+      </div>
+      <input id="inbox-file" type="file" accept=".json,.md,.markdown,.txt,application/json,text/markdown,text/plain" tabindex="-1" aria-hidden="true" hidden>
+    </section>
+    <section class="page" id="page-today" hidden>
       <div class="wrap">
         <header class="page-header">
           <h1 data-i18n="today.title">היום</h1>
@@ -308,6 +395,7 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
       'nav.menu': 'תפריט',
       'nav.close': 'סגירת תפריט',
       'nav.open': 'פתיחת תפריט',
+      'nav.home': 'הבית',
       'nav.today': 'היום',
       'nav.board': 'לוח',
       'nav.projects': 'פרויקטים',
@@ -351,13 +439,29 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
       'empty.column': 'אין משימות',
       'bubble.next': 'הצעד הבא',
       'footer.user': 'דניאל',
-      'error.data': 'חסר data.js. הריצו python3 scripts/build.py'
+      'error.data': 'חסר data.js. הריצו python3 scripts/build.py',
+      'home.title': 'הבית',
+      'home.lead': 'קוקפיט קוואנט',
+      'home.market': 'פינת שוק ההון · מפת חום',
+      'home.pipeline': 'כל המחקרים שלי · צנרת מחקר',
+      'home.mail': 'מיילים חשובים לענות להם',
+      'home.news': 'ניוזלטרים עם מידע חשוב',
+      'home.attn': 'דורש תשומת לב',
+      'home.nonePipeline': 'אין פרויקטים',
+      'home.noMarket': 'אין ציטוטים',
+      'inbox.local': 'התיבה נשארת על המחשב. האתר הציבורי לא שומר דואר.',
+      'inbox.load': 'טען קובץ מקומי (JSON/MD)',
+      'inbox.badFile': 'הקובץ לא תואם את התבנית.',
+      'inbox.emptyFile': 'הקובץ נטען. אין פריטים.',
+      'inbox.tooBig': 'הקובץ גדול מדי.',
+      'inbox.noQuote': 'אין ציטוט'
     },
     en: {
       'doc.title': 'Daniel OS',
       'nav.menu': 'Menu',
       'nav.close': 'Close menu',
       'nav.open': 'Open menu',
+      'nav.home': 'Home',
       'nav.today': 'Today',
       'nav.board': 'Board',
       'nav.projects': 'Projects',
@@ -401,7 +505,22 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
       'empty.column': 'No tasks',
       'bubble.next': 'Next',
       'footer.user': 'Daniel',
-      'error.data': 'data.js is missing. Run python3 scripts/build.py'
+      'error.data': 'data.js is missing. Run python3 scripts/build.py',
+      'home.title': 'Home',
+      'home.lead': 'Quant Cockpit',
+      'home.market': 'Markets · Heatmap',
+      'home.pipeline': 'My research · Pipeline',
+      'home.mail': 'Emails to answer',
+      'home.news': 'Newsletter intel',
+      'home.attn': 'Needs attention',
+      'home.nonePipeline': 'No projects',
+      'home.noMarket': 'No quotes',
+      'inbox.local': 'This inbox stays on your computer. The public site does not keep mail.',
+      'inbox.load': 'Load a local file (JSON/MD)',
+      'inbox.badFile': 'This file does not match the inbox format.',
+      'inbox.emptyFile': 'File loaded. Nothing in it.',
+      'inbox.tooBig': 'That file is too large.',
+      'inbox.noQuote': 'No quote'
     }
   };
   var PHRASES = {
@@ -422,9 +541,12 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
   };
   var COLUMNS = ['open', 'in_progress', 'blocked', 'done'];
   var RANK = {high: 0, medium: 1, low: 2};
+  var PAGES = {home: 1, today: 1, board: 1, projects: 1};
   var lang = 'he';
   var DATA = null;
-  var state = {page: 'today', project: ''};
+  var state = {page: 'home', project: ''};
+  var inboxLive = null;
+  var inboxNoteKey = '';
 
   function t(key) {
     var pack = I18N[lang] || I18N.he;
@@ -502,7 +624,7 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
     setNav(document.getElementById('navPanel').classList.contains('collapsed'));
   }
   function navigate(page, slug) {
-    if (page !== 'today' && page !== 'board' && page !== 'projects') page = 'today';
+    if (!PAGES[page]) page = 'home';
     state.page = page;
     if (slug && projectBySlug(slug)) state.project = slug;
     if (page === 'projects' && !state.project && DATA && DATA.projects[0]) state.project = DATA.projects[0].slug;
@@ -515,7 +637,7 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
     if (isMobile()) setNav(false);
   }
   function showPage() {
-    ['today', 'board', 'projects'].forEach(function (page) {
+    Object.keys(PAGES).forEach(function (page) {
       var el = document.getElementById('page-' + page);
       var on = page === state.page;
       el.classList.toggle('active', on);
@@ -554,7 +676,11 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
     return '<article class="card" tabindex="0"><h3 class="bidi" dir="auto">' + esc(task.title) + '</h3><div class="meta"><span class="badge">' + esc(phrase(task.priority)) + '</span>' + slug + '</div>' + bubble + '</article>';
   }
   function panel(titleKey, inner) {
-    return '<section class="panel"><h2>' + esc(t(titleKey)) + '</h2>' + inner + '</section>';
+    return panelBox(titleKey, inner, '');
+  }
+  function panelBox(titleKey, inner, extraClass) {
+    var cls = 'panel' + (extraClass ? ' ' + extraClass : '');
+    return '<section class="' + cls + '"><h2>' + esc(t(titleKey)) + '</h2>' + inner + '</section>';
   }
 
   function renderTicker() {
@@ -671,6 +797,7 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
     }
     renderTicker();
     renderNavProjects();
+    renderHome();
     renderToday();
     renderBoard();
     renderProjects();
@@ -681,8 +808,295 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
     var raw = (location.hash || '').replace(/^#/, '');
     var bits = raw.split('/');
     var page = bits[0];
-    if (page !== 'today' && page !== 'board' && page !== 'projects') page = 'today';
+    if (!PAGES[page]) page = 'home';
     return {page: page, slug: bits[1] ? decodeURIComponent(bits[1]) : ''};
+  }
+
+  function formatPrice(quote) {
+    if (quote.price == null || !isFinite(Number(quote.price))) return '—';
+    var digits = quote.priceHint == null ? 2 : quote.priceHint;
+    return Number(quote.price).toLocaleString('en-US', {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits
+    });
+  }
+  function formatPct(pct) {
+    if (pct == null || !isFinite(Number(pct))) return '—';
+    var n = Number(pct);
+    if (Math.abs(n) < 0.005) return '0.00%';
+    var body = Math.abs(n).toFixed(2) + '%';
+    if (n > 0) return '+' + body;
+    return '-' + body;
+  }
+  function heatPaint(pct) {
+    if (pct == null || !isFinite(Number(pct))) return {bg: '#1e293b', fg: '#cbd5e1'};
+    var n = Number(pct);
+    if (n === 0) return {bg: '#172033', fg: '#e9eff7'};
+    var mag = Math.min(Math.abs(n) / 2.5, 1);
+    mag = Math.pow(mag, 0.55);
+    var up = n > 0;
+    var from = [15, 23, 42];
+    var to = up ? [16, 128, 72] : [158, 38, 44];
+    var rgb = from.map(function (channel, i) {
+      return Math.round(channel + (to[i] - channel) * mag);
+    });
+    return {bg: 'rgb(' + rgb.join(',') + ')', fg: mag > 0.55 ? '#f8fafc' : '#e9eff7'};
+  }
+  function quoteName(quote) {
+    return lang === 'he' ? (quote.nameHe || quote.nameEn || quote.ticker) : (quote.nameEn || quote.nameHe || quote.ticker);
+  }
+  function renderHeat() {
+    var market = DATA.market;
+    if (!market || !market.length) return '<p class="empty">' + esc(t('home.noMarket')) + '</p>';
+    return '<div class="heat-quads">' + market.map(function (quad) {
+      var title = lang === 'he' ? (quad.titleHe || quad.titleEn) : (quad.titleEn || quad.titleHe);
+      var quotes = quad.quotes || [];
+      var tilesClass = quotes.length === 3 ? 'tiles tiles-3' : 'tiles';
+      var tiles = quotes.map(function (quote) {
+        var paint = heatPaint(quote.changePct);
+        var price = formatPrice(quote);
+        var pct = formatPct(quote.changePct);
+        var name = quoteName(quote);
+        var source = quote.source ? '<span class="src"><bdi>' + esc(quote.source) + '</bdi></span>' : '<span class="src">' + esc(t('inbox.noQuote')) + '</span>';
+        var label = quote.ticker + ' ' + price + ' ' + pct + ' ' + name;
+        return '<div class="heat-tile" tabindex="0" style="background:' + paint.bg + ';color:' + paint.fg + '" aria-label="' + esc(label) + '">' +
+          '<div class="heat-sym"><bdi>' + esc(quote.ticker) + '</bdi></div>' +
+          '<div class="heat-px num"><bdi>' + esc(price) + '</bdi></div>' +
+          '<div class="heat-chg num"><bdi>' + esc(pct) + '</bdi></div>' +
+          '<div class="heat-tip"><div class="bidi" dir="auto">' + esc(name) + '</div>' + source + '</div></div>';
+      }).join('');
+      return '<section class="quad"><div class="quad-k">' + esc(title) + '</div><div class="' + tilesClass + '">' + tiles + '</div></section>';
+    }).join('') + '</div>';
+  }
+  function pipelineRows() {
+    if (DATA && Array.isArray(DATA.pipeline)) return DATA.pipeline;
+    return [];
+  }
+  function meterHtml(marks, warn) {
+    var cells = '';
+    for (var i = 1; i <= 4; i++) cells += '<i' + (i <= marks ? ' class="on"' : '') + '></i>';
+    return '<span class="meter' + (warn ? ' warn' : '') + '" aria-hidden="true">' + cells + '</span>';
+  }
+  function renderPipeline() {
+    var rows = pipelineRows();
+    if (!rows.length) return '<p class="empty">' + esc(t('home.nonePipeline')) + '</p>';
+    return rows.map(function (row) {
+      var hot = !!row.needsAttention;
+      var stageLabel = phrase(row.stage || 'not started');
+      var attn = '';
+      if (hot) {
+        attn = '<div class="attn"><span class="attn-mark" aria-hidden="true">!</span><span>' + esc(t('home.attn')) + '</span></div>';
+        if (row.signalTask) attn += '<div class="pipe-task bidi" dir="auto">' + esc(row.signalTask) + '</div>';
+        if (row.signalNext) attn += '<div class="pipe-next bidi" dir="auto">' + esc(row.signalNext) + '</div>';
+      }
+      return '<button type="button" class="pipe' + (hot ? ' pipe-hot' : '') + '" onclick="navigate(\'projects\',\'' + esc(row.slug) + '\')">' +
+        '<div class="pipe-head"><span class="pipe-name bidi" dir="auto">' + esc(row.name) + '</span><span class="badge">' + esc(phrase(row.status)) + '</span></div>' +
+        '<div class="pipe-sub">' + meterHtml(row.stageMarks || 1, hot) + '<span class="meter-k">' + esc(stageLabel) + '</span></div>' +
+        attn + '</button>';
+    }).join('');
+  }
+  function textOf(value) {
+    return value == null ? '' : String(value).trim();
+  }
+  function cleanActionable(item) {
+    if (!item || typeof item !== 'object') return null;
+    var sender = textOf(item.from);
+    var subject = textOf(item.subject);
+    if (!sender && !subject) return null;
+    return {
+      from: sender,
+      subject: subject,
+      urgency: textOf(item.urgency).toLowerCase(),
+      age: textOf(item.age),
+      summary: textOf(item.summary)
+    };
+  }
+  function cleanLetter(item) {
+    if (!item || typeof item !== 'object') return null;
+    var publication = textOf(item.publication);
+    var title = textOf(item.title);
+    var takes = [];
+    var raw = Array.isArray(item.takeaways) ? item.takeaways : [];
+    if (!raw.length && item.takeaway) raw = [item.takeaway];
+    raw.forEach(function (line) {
+      if (takes.length >= 2) return;
+      var bit = textOf(line);
+      if (bit) takes.push(bit);
+    });
+    if (!publication && !title) return null;
+    return {publication: publication, title: title, takeaways: takes};
+  }
+  function inboxItemsFrom(block) {
+    return block.split(/^###[ \t]+/m).slice(1).map(function (part) {
+      var lines = part.split(/\r?\n/);
+      var fields = {id: textOf(lines.shift()), takeaways: []};
+      lines.forEach(function (line) {
+        var match = line.match(/^[ \t]*-[ \t]+([A-Za-z0-9_-]+):[ \t]*(.*)$/);
+        if (!match) return;
+        var key = match[1];
+        var val = textOf(match[2]);
+        if (key === 'takeaway' && val) fields.takeaways.push(val);
+        else if (key === 'takeaways' && val) {
+          val.split(/\s*\|\|\s*/).forEach(function (bit) {
+            if (textOf(bit)) fields.takeaways.push(textOf(bit));
+          });
+        } else fields[key] = val;
+      });
+      fields.takeaways = fields.takeaways.slice(0, 2);
+      return fields;
+    });
+  }
+  function parseInboxMarkdown(text) {
+    var hasActionable = /^##[ \t]+Actionable[ \t]*$/m.test(text);
+    var hasNews = /^##[ \t]+Newsletters[ \t]*$/m.test(text);
+    if (!hasActionable && !hasNews) return null;
+    var found = {};
+    text.replace(/\r\n/g, '\n').split(/^##[ \t]+/m).slice(1).forEach(function (part) {
+      var lines = part.split('\n');
+      var title = textOf(lines.shift());
+      found[title] = lines.join('\n');
+    });
+    return {
+      actionable: inboxItemsFrom(found.Actionable || '').map(cleanActionable).filter(Boolean),
+      newsletters: inboxItemsFrom(found.Newsletters || '').map(cleanLetter).filter(Boolean)
+    };
+  }
+  function parseInboxJson(text) {
+    var data = JSON.parse(text);
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+    if (!Array.isArray(data.actionable) && !Array.isArray(data.newsletters)) return null;
+    return {
+      actionable: (data.actionable || []).map(cleanActionable).filter(Boolean),
+      newsletters: (data.newsletters || []).map(cleanLetter).filter(Boolean)
+    };
+  }
+  function parseInboxText(name, text) {
+    var lower = String(name || '').toLowerCase();
+    var trimmed = String(text || '').replace(/^\uFEFF/, '').trim();
+    if (lower.endsWith('.json') || trimmed.charAt(0) === '{') {
+      try { return parseInboxJson(trimmed); } catch (e) { return null; }
+    }
+    return parseInboxMarkdown(text);
+  }
+  function inboxSource() {
+    if (inboxLive) return inboxLive;
+    var box = (DATA && DATA.inbox) || {};
+    return {
+      actionable: Array.isArray(box.actionable) ? box.actionable : [],
+      newsletters: Array.isArray(box.newsletters) ? box.newsletters : []
+    };
+  }
+  function urgBadge(urgency) {
+    if (!urgency) return '';
+    var known = urgency === 'high' || urgency === 'medium' || urgency === 'low';
+    var label = known ? phrase(urgency) : urgency;
+    var cls = known ? ' urg-' + urgency : '';
+    return '<span class="badge' + cls + '">' + esc(label) + '</span>';
+  }
+  function ageBadge(age) {
+    if (!age) return '';
+    return '<span class="badge age"><bdi>' + esc(age) + '</bdi></span>';
+  }
+  function emptyInbox() {
+    return '<div class="inbox-empty"><p>' + esc(t('inbox.local')) + '</p>' +
+      '<button type="button" class="load-local" onclick="pickInbox()">' + esc(t('inbox.load')) + '</button></div>';
+  }
+  function renderMail(items) {
+    if (!items.length) return emptyInbox();
+    return items.map(function (item) {
+      return '<article class="mail"><div class="mail-top"><strong class="bidi" dir="auto">' + esc(item.from || '—') + '</strong>' +
+        urgBadge(item.urgency) + ageBadge(item.age) + '</div>' +
+        '<div class="mail-sub bidi" dir="auto">' + esc(item.subject || '—') + '</div>' +
+        (item.summary ? '<div class="mail-sum bidi" dir="auto">' + esc(item.summary) + '</div>' : '') +
+        '</article>';
+    }).join('');
+  }
+  function renderNews(items) {
+    if (!items.length) return emptyInbox();
+    return items.map(function (item) {
+      var takes = (item.takeaways || []).slice(0, 2);
+      var list = takes.length
+        ? '<ul class="letter-takes">' + takes.map(function (line) {
+            return '<li class="bidi" dir="auto">' + esc(line) + '</li>';
+          }).join('') + '</ul>'
+        : '';
+      return '<article class="mail"><div class="mail-pub bidi" dir="auto">' + esc(item.publication || '—') + '</div>' +
+        '<div class="mail-sub bidi" dir="auto">' + esc(item.title || '—') + '</div>' + list + '</article>';
+    }).join('');
+  }
+  function renderHome() {
+    var box = inboxSource();
+    var note = inboxNoteKey ? '<p class="inbox-note">' + esc(t(inboxNoteKey)) + '</p>' : '';
+    var html = '<div class="cockpit">' +
+      '<div class="cockpit-row">' + panel('home.market', renderHeat()) + panel('home.pipeline', renderPipeline()) + '</div>' +
+      note +
+      '<div class="cockpit-row split">' +
+      panelBox('home.mail', renderMail(box.actionable), 'inbox-col') +
+      panelBox('home.news', renderNews(box.newsletters), 'inbox-col') +
+      '</div></div>';
+    document.getElementById('home-root').innerHTML = html;
+  }
+  function pickInbox() {
+    var input = document.getElementById('inbox-file');
+    if (!input) return;
+    input.value = '';
+    input.click();
+  }
+  function readInboxFile(file) {
+    if (!file) return;
+    if (file.size > 200000) {
+      inboxNoteKey = 'inbox.tooBig';
+      renderHome();
+      return;
+    }
+    var reader = new FileReader();
+    reader.onerror = function () {
+      inboxNoteKey = 'inbox.badFile';
+      renderHome();
+    };
+    reader.onload = function () {
+      var parsed = parseInboxText(file.name, String(reader.result || ''));
+      if (!parsed) {
+        inboxNoteKey = 'inbox.badFile';
+        renderHome();
+        return;
+      }
+      inboxLive = parsed;
+      inboxNoteKey = (!parsed.actionable.length && !parsed.newsletters.length) ? 'inbox.emptyFile' : '';
+      renderHome();
+    };
+    reader.readAsText(file);
+  }
+  function wireInbox() {
+    var input = document.getElementById('inbox-file');
+    if (input) {
+      input.addEventListener('change', function () {
+        var file = this.files && this.files[0];
+        if (file) readInboxFile(file);
+      });
+    }
+    var page = document.getElementById('page-home');
+    if (!page) return;
+    page.addEventListener('dragover', function (event) {
+      event.preventDefault();
+      var col = event.target.closest ? event.target.closest('.inbox-col') : null;
+      page.querySelectorAll('.inbox-col.dragover').forEach(function (el) {
+        if (el !== col) el.classList.remove('dragover');
+      });
+      if (col) col.classList.add('dragover');
+    });
+    page.addEventListener('dragleave', function (event) {
+      var col = event.target.closest ? event.target.closest('.inbox-col') : null;
+      if (col && !col.contains(event.relatedTarget)) col.classList.remove('dragover');
+    });
+    page.addEventListener('drop', function (event) {
+      event.preventDefault();
+      var col = event.target.closest ? event.target.closest('.inbox-col') : null;
+      page.querySelectorAll('.inbox-col.dragover').forEach(function (el) { el.classList.remove('dragover'); });
+      if (!col) return;
+      var file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      if (file) readInboxFile(file);
+    });
   }
 
   document.getElementById('main').addEventListener('click', function (event) {
@@ -693,6 +1107,7 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
   window.navigate = navigate;
   window.toggleNav = toggleNav;
   window.toggleLang = toggleLang;
+  window.pickInbox = pickInbox;
 
   lang = 'he';
   try {
@@ -705,6 +1120,7 @@ button.slug{border:0;background:transparent;padding:0;cursor:pointer}
   state.page = route.page;
   if (route.slug && DATA && projectBySlug(route.slug)) state.project = route.slug;
   applyI18n();
+  wireInbox();
   setNav(!isMobile());
   window.addEventListener('hashchange', function () {
     var next = readHash();

@@ -106,6 +106,10 @@ Sessions:
 What changed, what is true now, what is next.
 ```
 
+## Inbox
+
+Personal mail stays off this repo. `memory/inbox.example.md` documents the format only. `memory/inbox.local.md` and `local-inbox.json` are gitignored. The public Pages build always emits an empty inbox. Do not commit real messages, and do not commit a `data.js` that contains them.
+
 ## Dashboard
 
-`dashboard.html` is the view. Default language is Hebrew (`dir=rtl`), with an English toggle. Do not change that default unless Daniel asks. UI preferences he has already stated: clean non-AI UX, hide timestamps, hover bubbles for catalysts, RTL Hebrew, no micro-text.
+`dashboard.html` is the view. It opens on הבית. Default language is Hebrew (`dir=rtl`), with an English toggle. Do not change that default unless Daniel asks. UI preferences he has already stated: clean non-AI UX, hide timestamps, hover bubbles for catalysts, RTL Hebrew, no micro-text. Market quotes on הבית come from the build. A missing quote is an em dash, never a made-up number.

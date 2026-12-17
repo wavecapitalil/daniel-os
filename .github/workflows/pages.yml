@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Weekday refreshes so the public heatmap is not stuck on the last push.
+    # 06:15 UTC before Tel Aviv, 14:45 UTC after the Tel Aviv close, 21:20 UTC after the US cash close.
+    - cron: "15 6 * * 1-5"
+    - cron: "45 14 * * 1-5"
+    - cron: "20 21 * * 1-5"
 
 permissions:
   contents: read
@@ -21,6 +27,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Compile markdown to data.js
+        env:
+          DANIEL_OS_PUBLIC_BUILD: "1"
         run: python3 scripts/build.py
       - name: Assemble site
         run: |
