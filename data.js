@@ -200,5 +200,257 @@ window.DANIEL_OS = {
       "next": "Set up daniel-os dashboard v1 from this repo."
     }
   ],
-  "decisions": []
+  "decisions": [
+    {
+      "date": "2026-12-17",
+      "decision": "הבית is the default view: a quant cockpit with public quotes fetched at build time, the project pipeline, and a local-only inbox.",
+      "why": "The public repo cannot hold personal mail, and the dashboard should open on the cockpit."
+    }
+  ],
+  "marketUpdatedAt": "2026-12-17T13:18:59Z",
+  "market": [
+    {
+      "id": "us",
+      "titleHe": "מדדים ארה״ב",
+      "titleEn": "US indices",
+      "quotes": [
+        {
+          "ticker": "SPX",
+          "nameHe": "S&P 500",
+          "nameEn": "S&P 500",
+          "price": 6974.08,
+          "changePct": 1.17,
+          "priceHint": 2,
+          "source": "Yahoo Finance"
+        },
+        {
+          "ticker": "NDX",
+          "nameHe": "נאסד״ק 100",
+          "nameEn": "NASDAQ 100",
+          "price": 26252.682,
+          "changePct": 2.037,
+          "priceHint": 2,
+          "source": "Yahoo Finance"
+        },
+        {
+          "ticker": "RUT",
+          "nameHe": "ראסל 2000",
+          "nameEn": "Russell 2000",
+          "price": 2606.771,
+          "changePct": 0.821,
+          "priceHint": 2,
+          "source": "Yahoo Finance"
+        },
+        {
+          "ticker": "VIX",
+          "nameHe": "מדד התנודתיות",
+          "nameEn": "CBOE Volatility Index",
+          "price": 21.86,
+          "changePct": -8.035,
+          "priceHint": 2,
+          "source": "Yahoo Finance"
+        }
+      ]
+    },
+    {
+      "id": "il",
+      "titleHe": "מדדים ישראל",
+      "titleEn": "Israel indices",
+      "quotes": [
+        {
+          "ticker": "TA35",
+          "nameHe": "ת״א 35",
+          "nameEn": "TA-35",
+          "price": 4251.7,
+          "changePct": 0.765,
+          "priceHint": 2,
+          "source": "Yahoo Finance"
+        },
+        {
+          "ticker": "TA125",
+          "nameHe": "ת״א 125",
+          "nameEn": "TA-125",
+          "price": 4155.12,
+          "changePct": 0.498,
+          "priceHint": 2,
+          "source": "Yahoo Finance"
+        },
+        {
+          "ticker": "TA90",
+          "nameHe": "ת״א 90",
+          "nameEn": "TA-90",
+          "price": 3842.88,
+          "changePct": -0.504,
+          "priceHint": 2,
+          "source": "Yahoo Finance"
+        },
+        {
+          "ticker": "USD/ILS",
+          "nameHe": "דולר/שקל",
+          "nameEn": "USD/ILS",
+          "price": 3.361,
+          "changePct": -0.6021,
+          "priceHint": 4,
+          "source": "Yahoo Finance"
+        }
+      ]
+    },
+    {
+      "id": "cmd",
+      "titleHe": "סחורות",
+      "titleEn": "Commodities",
+      "quotes": [
+        {
+          "ticker": "GC",
+          "nameHe": "זהב",
+          "nameEn": "Gold",
+          "price": 3715.1,
+          "changePct": 2.097,
+          "priceHint": 2,
+          "source": "Yahoo Finance"
+        },
+        {
+          "ticker": "SI",
+          "nameHe": "כסף",
+          "nameEn": "Silver",
+          "price": 43.985,
+          "changePct": 5.308,
+          "priceHint": 3,
+          "source": "Yahoo Finance"
+        },
+        {
+          "ticker": "CL",
+          "nameHe": "נפט גולמי",
+          "nameEn": "Crude Oil",
+          "price": 80.44,
+          "changePct": 3.208,
+          "priceHint": 2,
+          "source": "Yahoo Finance"
+        },
+        {
+          "ticker": "HG",
+          "nameHe": "נחושת",
+          "nameEn": "Copper",
+          "price": 5.476,
+          "changePct": 3.457,
+          "priceHint": 3,
+          "source": "Yahoo Finance"
+        }
+      ]
+    },
+    {
+      "id": "crypto",
+      "titleHe": "קריפטו",
+      "titleEn": "Crypto",
+      "quotes": [
+        {
+          "ticker": "BTC",
+          "nameHe": "ביטקוין",
+          "nameEn": "Bitcoin",
+          "price": 45538.14,
+          "changePct": 4.107,
+          "priceHint": 2,
+          "source": "Yahoo Finance"
+        },
+        {
+          "ticker": "ETH",
+          "nameHe": "אתריום",
+          "nameEn": "Ethereum",
+          "price": 1443.7,
+          "changePct": 5.4989,
+          "priceHint": 2,
+          "source": "Yahoo Finance"
+        },
+        {
+          "ticker": "SOL",
+          "nameHe": "סולנה",
+          "nameEn": "Solana",
+          "price": 57.1,
+          "changePct": 3.8182,
+          "priceHint": 2,
+          "source": "Yahoo Finance"
+        }
+      ]
+    }
+  ],
+  "pipeline": [
+    {
+      "slug": "wave-terminal",
+      "name": "Wave Terminal soft launch",
+      "status": "active",
+      "stage": "not started",
+      "attention": "active",
+      "stageMarks": 1,
+      "needsAttention": false,
+      "signal": "",
+      "signalTask": "",
+      "signalNext": ""
+    },
+    {
+      "slug": "us-jobs-bot",
+      "name": "US jobs statistical bot",
+      "status": "active",
+      "stage": "not started",
+      "attention": "active",
+      "stageMarks": 1,
+      "needsAttention": true,
+      "signal": "high",
+      "signalTask": "Continue US jobs bot",
+      "signalNext": "Continue the US jobs bot (NFP, ADP, unemployment surprises)."
+    },
+    {
+      "slug": "mfe-mae",
+      "name": "MFE/MAE path testing",
+      "status": "active",
+      "stage": "not started",
+      "attention": "active",
+      "stageMarks": 1,
+      "needsAttention": true,
+      "signal": "high",
+      "signalTask": "Continue MFE/MAE tooling",
+      "signalNext": "Continue MFE/MAE path testing (ORB, EMA, Bitcoin Bollinger Bands)."
+    },
+    {
+      "slug": "gold-etfs",
+      "name": "Leveraged gold ETFs at IBKR",
+      "status": "active",
+      "stage": "not started",
+      "attention": "active",
+      "stageMarks": 1,
+      "needsAttention": false,
+      "signal": "",
+      "signalTask": "",
+      "signalNext": ""
+    },
+    {
+      "slug": "morning-brief",
+      "name": "Daily morning brief automation",
+      "status": "active",
+      "stage": "not started",
+      "attention": "active",
+      "stageMarks": 1,
+      "needsAttention": false,
+      "signal": "",
+      "signalTask": "",
+      "signalNext": ""
+    },
+    {
+      "slug": "wave-website",
+      "name": "Wave website",
+      "status": "active",
+      "stage": "not started",
+      "attention": "active",
+      "stageMarks": 1,
+      "needsAttention": true,
+      "signal": "high",
+      "signalTask": "Finish Wave website soft launch prep",
+      "signalNext": "Finish soft-launch prep for the Wave website."
+    }
+  ],
+  "inboxMode": "local-only",
+  "inbox": {
+    "mode": "local-only",
+    "actionable": [],
+    "newsletters": []
+  }
 };
